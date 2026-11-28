@@ -597,7 +597,8 @@ alias -s bz2=less
 alias -s zip=less
 alias -s deb=less
 
-alias -s midi=timidity
+#alias -s midi=timidity
+alias -s midi=midiplay.sh
 alias -s ogg=mpv
 alias -s mp3=mpv
 alias -s flac=mpv
