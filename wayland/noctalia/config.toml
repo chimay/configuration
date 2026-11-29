@@ -307,13 +307,16 @@ end = [
 enabled = true
 position = "left"
 pinned = [
+	"kitty-custom",
 	#"tmux-custom",
-	"zellij-custom",
+	#"zellij-custom",
+	#"tuios",
 	#"herdr",
-	"tuios",
-	"neovim-qt-lite",
-	"vifm-custom",
-	#"org.kde.dolphin",
+	#"neovim-qt-lite",
+	#"superfile",
+	#"vifm-custom",
+	"org.kde.dolphin",
+	"thunar",
 	"org.kde.gwenview",
 	#"org.qutebrowser.qutebrowser",
 	"firefox",

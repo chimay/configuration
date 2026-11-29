@@ -364,8 +364,9 @@ hl.workspace_rule({ workspace = "9", persistent = true, default_name = "game"})
 -- workspaces layouts {{{2
 
 hl.workspace_rule({
-    workspace = "name:view",
-    layout = "scrolling",
+	--workspace = "name:view",
+	workspace = 2,
+	layout = "scrolling",
 })
 
 -- hl.workspace_rule({
@@ -374,23 +375,23 @@ hl.workspace_rule({
 -- })
 
 hl.workspace_rule({
-    workspace = "name:browser",
-    layout = "scrolling",
+	workspace = 5,
+	layout = "scrolling",
 })
 
 hl.workspace_rule({
-    workspace = "name:video",
-    layout = "scrolling",
+	workspace = 8,
+	layout = "scrolling",
 })
 
 hl.workspace_rule({
-    workspace = "special:shell",
-    layout = "monocle",
+	workspace = "special:shell",
+	layout = "monocle",
 })
 
 hl.workspace_rule({
-    workspace = "special:calc",
-    layout = "monocle",
+	workspace = "special:calc",
+	layout = "monocle",
 })
 
 -- windows {{{2
@@ -455,6 +456,15 @@ hl.window_rule({
 hl.window_rule({
 	match = {
 		class = "com.github.hluk.copyq",
+	},
+	float = true,
+	size = "1200 600",
+	move = "300 70",
+})
+
+hl.window_rule({
+	match = {
+		class = "blueman-manager",
 	},
 	float = true,
 	size = "1200 600",
@@ -1120,8 +1130,8 @@ hl.bind(hyper .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(hyper .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(hyper .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(super .. " + Tab", hl.dsp.focus({ workspace = "previous" }))
-hl.bind(super .. " + backspace", hl.dsp.focus({ last = true }))
+hl.bind(super  .. " + Tab", hl.dsp.focus({ last = true }))
+hl.bind(super .. " + backspace", hl.dsp.focus({ workspace = "previous" }))
 
 hl.bind(hyper .. " + asciicircum", hl.dsp.focus({ workspace = "previous" }))
 
@@ -1532,7 +1542,7 @@ end
 if hl.dsp.exec_cmd("pgrep -af noctalia >/dev/null") then
 	hl.bind(hyper .. " + ugrave", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
 	hl.bind(hyper .. " + mu", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-	hl.bind(hyper .. " + equal", hl.dsp.exec_cmd("noctalia msg window-switcher"))
+	hl.bind("CONTROL + F12", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 	hl.bind(hyper .. " + Z", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 	hl.bind(hyper .. " + B", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
 	hl.bind(hyper .. " + C", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))

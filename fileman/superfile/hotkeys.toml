@@ -26,7 +26,7 @@ page_down = ['pgdown','']
 page_up = ['pgup','']
 
 #-- File Panel Controls
-close_file_panel = ['x', '']
+close_file_panel = ['x', 'w']
 create_new_file_panel = ['N', '']
 next_file_panel = ['tab',  'ctrl+right', 'L']
 open_sort_options_menu = ['o', '']
@@ -48,10 +48,10 @@ file_panel_item_rename = ['ctrl+r', 'r', 'm']
 
 #-- Main File Operations
 copy_items = ['ctrl+c', 'y']
-cut_items = ['ctrl+x', '']
-delete_items = ['ctrl+d', 'delete', '']
+cut_items = ['ctrl+x', 'X']
+delete_items = ['D', '']
 paste_items = ['ctrl+v', 'p']
-permanently_delete_items = ['D', '']
+permanently_delete_items = ['ctrl+d']
 
 #-- Archive Manipulation
 compress_file = ['ctrl+a', '']
@@ -63,8 +63,8 @@ open_file_with_editor = ['e', '']
 
 #-- Other Actions
 change_panel_mode = ['v', '']
-copy_path = ['ctrl+p', '']
-copy_present_working_directory = ['c', '']
+copy_path = ['ctrl+p', 'Y']
+copy_present_working_directory = ['ctrl+y']
 open_command_line = ['!', '']
 open_help_menu = ['?', '']
 open_spf_prompt = [':', '']

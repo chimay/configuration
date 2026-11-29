@@ -19,3 +19,5 @@ hi dtCategories		   guifg=#5B3C11		guibg=NONE			gui=NONE
 hi dtCategoriesKey	   guifg=#5B3C11		guibg=NONE			gui=NONE
 hi dtExec			   guifg=#5B3C11		guibg=NONE			gui=NONE
 hi dtExecParam		   guifg=#5B3C11		guibg=NONE			gui=NONE
+hi dtXExtension		   guifg=#5B3C11		guibg=NONE			gui=NONE
+hi dtXExtensionKey	   guifg=#5B3C11		guibg=NONE			gui=NONE
