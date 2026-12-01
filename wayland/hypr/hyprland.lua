@@ -1127,9 +1127,6 @@ hl.bind(hyper .. " + left",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(hyper .. " + next", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(hyper .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(hyper .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(hyper .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
-
 hl.bind(super  .. " + Tab", hl.dsp.focus({ last = true }))
 hl.bind(super .. " + backspace", hl.dsp.focus({ workspace = "previous" }))
 
@@ -1140,7 +1137,7 @@ hl.bind(hyper .. " + asciicircum", hl.dsp.focus({ workspace = "previous" }))
 -- Example special workspace (scratchpad)
 
 hl.bind("SHIFT + F12",         hl.dsp.workspace.toggle_special("shell"))
-hl.bind("CONTROL + F12",         hl.dsp.workspace.toggle_special("calc"))
+hl.bind("ALT + F12",         hl.dsp.workspace.toggle_special("calc"))
 
 hl.bind("CONTROL + SHIFT + F12", hl.dsp.window.move({ workspace = "special:shell" }))
 hl.bind("ALT + SHIFT + F12", hl.dsp.window.move({ workspace = "special:calc" }))
@@ -1316,7 +1313,7 @@ end)
 
 -- notifications {{{2
 
--- see dms bindings
+-- see noctalia and dms bindings
 
 -- mako {{{3
 
@@ -1337,18 +1334,6 @@ hl.bind(super .. " + ccedilla", hl.dsp.exec_cmd("rofi-cliphist.sh"))
 hl.bind(hyper .. " + ccedilla", hl.dsp.exec_cmd("copyq toggle"))
 
 -- keyboard {{{2
-
--- mouse {{{2
-
--- Move/resize windows with super + LMB/RMB and dragging
-
-hl.bind(super .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(super .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Scroll through existing workspaces with mainMod + scroll
-
-hl.bind(super .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(super .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -- multimedia {{{2
 
@@ -1452,6 +1437,21 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-- mouse bindings {{{1
+
+-- Move/resize windows with super + LMB/RMB and dragging
+
+hl.bind(super .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(super .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Scroll through existing workspaces with mainMod + scroll
+
+hl.bind(super .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(super .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+-- hl.bind(hyper .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+-- hl.bind(hyper .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -- misc {{{1
 
@@ -1575,7 +1575,6 @@ if hl.dsp.exec_cmd("pgrep -af 'dms run' >/dev/null") then
 	end)
 	hl.bind(hyper .. " + C", hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
 	hl.bind(hyper .. " + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"))
-	hl.bind(super .. " + F11", hl.dsp.exec_cmd("dms ipc call notifications toggle"))
 	hl.bind(super .. " + F12", hl.dsp.exec_cmd("dms ipc call notifications clearAll"))
 	--hl.bind(hyper .. " + Q", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
 	hl.bind(hyper .. " + Q", hl.dsp.exec_cmd("dms-login-power-menu.sh"))

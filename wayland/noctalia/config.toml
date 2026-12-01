@@ -320,7 +320,8 @@ pinned = [
 	"org.kde.gwenview",
 	#"org.qutebrowser.qutebrowser",
 	"firefox",
-	"floorp",
+	#"floorp",
+	"ladybird",
 	"freetube",
 	"vlc",
 ]

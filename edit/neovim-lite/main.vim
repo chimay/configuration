@@ -1518,6 +1518,9 @@ nnoremap <leader>$h :tabe ~/racine/hist/zsh/$HOST<cr>
 nnoremap <leader>$s :tabe ~/racine/snippet/hist/$OPERASYS.zsh<cr>
 nnoremap <leader>$S :w! >> ~/racine/snippet/hist/$OPERASYS.zsh<cr>
 
+nnoremap <f10>h :tabe ~/racine/hist/zsh/$HOST<cr>
+nnoremap <f10>S :tabe ~/racine/snippet/hist/$OPERASYS.zsh<cr>
+
 " terminal {{{1
 
 " filetypes {{{1
