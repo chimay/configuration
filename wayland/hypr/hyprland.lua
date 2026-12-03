@@ -1512,6 +1512,13 @@ elseif hostname == "outerspace" then
 		monitor = 1,
 		default = true,
 	})
+	hl.window_rule({
+		match = {
+			class = "org.qutebrowser.qutebrowser",
+		},
+		workspace = "2",
+	})
+
 elseif hostname == "mandala" then
 	hl.config({
 		input = {

@@ -36,8 +36,10 @@ white = "#947454"
 yellow = "#965724"
 
 [colors.primary]
-background = "#000000"
-foreground = "#5b3c11"
+# background = "#000000"
+# foreground = "#5b3c11"
+foreground = "#000000"
+background = "#ffffff"
 
 [font]
 size = 12.0

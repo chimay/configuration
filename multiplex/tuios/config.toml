@@ -191,6 +191,9 @@ swap_down = ["shift+down"]
 # -- focus workspaces
 next_workspace = ["ctrl+pgdown", "alt+right"]
 prev_workspace = ["ctrl+pgup", "alt+left"]
+# -- move workspaces
+move_workspace_left = ["shift+pgup"]
+move_workspace_right = ["shift+pgdown"]
 # -- move window to workspace
 switch_workspace_1 = ["alt+1"]
 switch_workspace_2 = ["alt+2"]
@@ -249,6 +252,8 @@ terminal_scroll_down = []
 terminal_scroll_up = []
 terminal_focus_left = []
 terminal_focus_right = []
+terminal_scroll_page_up = []
+terminal_scroll_page_down = []
 
 [keybindings.window_management]
 terminal_focus_left = ["left"]
