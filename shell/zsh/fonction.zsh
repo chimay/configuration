@@ -32,7 +32,6 @@ err () {
 	print "$@" 1>&2
 }
 
-
 # pager {{{2
 
 pager () {
@@ -90,6 +89,8 @@ mvr () {
 		--links \
 		--remove-source-files \
 		"$@"
+	find "$1" -type d -empty -delete
+	rmdir "$1"
 }
 
 # cp : copy with rsync {{{2
@@ -111,6 +112,28 @@ cp () {
 		--perms \
 		--links \
 		--update \
+		"$@"
+}
+
+# cpf : copy with rsync, force overwrite {{{2
+
+cpf () {
+	rsync \
+		--verbose \
+		--progress \
+		--stats \
+		--human-readable \
+		--itemize-changes \
+		--log-file="$HOME/log/rsync.log" \
+		--rsh=ssh \
+		--recursive \
+		--modify-window=1 \
+		--owner \
+		--group \
+		--times \
+		--perms \
+		--links \
+		--ignore-times \
 		"$@"
 }
 
@@ -137,28 +160,6 @@ cpr () {
 		"$@"
 }
 
-# cpf : copy with rsync, force overwrite {{{2
-
-cpf () {
-	rsync \
-		--verbose \
-		--progress \
-		--stats \
-		--human-readable \
-		--itemize-changes \
-		--log-file="$HOME/log/rsync.log" \
-		--rsh=ssh \
-		--recursive \
-		--modify-window=1 \
-		--owner \
-		--group \
-		--times \
-		--perms \
-		--links \
-		--ignore-times \
-		"$@"
-}
-
 # sn : sync with rsync {{{2
 
 sn () {
@@ -179,6 +180,29 @@ sn () {
 		--perms \
 		--links \
 		--update \
+		"$@"
+}
+
+#  snf : sync with rsync, force overwrite {{{2
+
+snf () {
+	rsync \
+		--verbose \
+		--progress \
+		--stats \
+		--human-readable \
+		--itemize-changes \
+		--log-file="$HOME/log/rsync.log" \
+		--rsh=ssh \
+		--recursive \
+		--modify-window=1 \
+		--delete-during \
+		--owner \
+		--group \
+		--times \
+		--perms \
+		--links \
+		--ignore-times \
 		"$@"
 }
 
@@ -203,29 +227,6 @@ snr () {
 		--links \
 		--update \
 		--relative \
-		"$@"
-}
-
-#  snf : sync with rsync, force overwrite {{{2
-
-snf () {
-	rsync \
-		--verbose \
-		--progress \
-		--stats \
-		--human-readable \
-		--itemize-changes \
-		--log-file="$HOME/log/rsync.log" \
-		--rsh=ssh \
-		--recursive \
-		--modify-window=1 \
-		--delete-during \
-		--owner \
-		--group \
-		--times \
-		--perms \
-		--links \
-		--ignore-times \
 		"$@"
 }
 

@@ -597,6 +597,11 @@ alias -s bz2=less
 alias -s zip=less
 alias -s deb=less
 
+alias -s jpg=sxiv
+alias -s png=sxiv
+alias -s webp=sxiv
+alias -s svg=sxiv
+
 #alias -s midi=timidity
 alias -s midi=midiplay.sh
 alias -s ogg=mpv
