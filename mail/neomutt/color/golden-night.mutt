@@ -40,20 +40,19 @@
 
 # Vert 35 = defaut avant-plan
 
-# }}}1
-
-#  {{{ Générique
-# ------------------------------------------------------------------------
+# Générique {{{1
 
 color normal default default
 
-# }}}
-
-# {{{ Statut
+# Statut {{{1
 
 #color status color7 color232
 
-color status color5 color232
+#color status color5 color232
+#color status color2 color232
+#color status color3 color232
+#color status color5 color232
+color status color12 color232
 
 mono status reverse,bold
 
@@ -61,66 +60,52 @@ color message color2 default
 
 color error color3 default
 
-# }}}
+# Index {{{1
 
-#  {{{ Index
-# ------------------------------------------------------------------------
-
-# {{{ Flèches des files de discussion
-# ------------------------------------
+# Flèches des files de discussion {{{1
 
 color tree default default
 
-# }}}
 
-# {{{ Messages lus
-# ------------------------------------
+# Messages lus {{{1
 
 color index default default ~R
 
-# }}}
 
-# {{{ Anciens messages non lus
-# ------------------------------------
+# Anciens messages non lus {{{1
 
 # ~0 : anciens messages non lus
 # ~U : messages non lus
 
 color index default default ~O
 
-# }}}
 
-# {{{ Nouveaux courriels
-# ------------------------------------
+# Nouveaux courriels {{{1
 
 color index default default ~N
 
-# }}}
 
-# {{{ Messages importants (flag)
-# ------------------------------------
+# Messages importants (flag) {{{1
 
 color index default default ~F
 
-# }}}
 
-# {{{ Messages sélectionnés (tag)
-# ------------------------------------
+# Messages sélectionnés (tag) {{{1
 
 color index default color233 ~T
 
-# }}}
 
-# {{{ Messages supprimés
-# ------------------------------------
+# Messages supprimés {{{1
 
 color index color240 default ~D
 
-# }}}
 
-# {{{ Message courant
+# Message courant {{{1
 
-color indicator color9 color233
+color indicator color5 default
+#color indicator color3 default
+#color indicator color9 color233
+#color indicator color9 default
 
 mono indicator reverse
 
@@ -128,19 +113,13 @@ mono indicator reverse
 #mono indicator bold
 #mono indicator underline
 
-# }}}
-
-# {{{ Messages non lus à haut score
-# ------------------------------------
+# Messages non lus à haut score {{{1
 
 color index color88 default '(~N | ~O) ~n 12-'
 
-# }}}
 
-# }}}
 
-#  {{{ Pager
-# ------------------------------------------------------------------------
+# Pager {{{1
 
 #color hdrdefault color241	black
 #color hdrdefault color75	color233
@@ -172,7 +151,7 @@ color quoted7     color7  default
 color quoted8     color7  default
 #color quoted9     color7  default
 
-# {{{ Expressions régulières
+# Expressions régulières {{{1
 
 #color body       color23   default  "((ftp|http|https)://|(file|mailto|news):|www\\.)[-a-zA-Z0-9_.:]\
 #*[a-zA-Z0-9](/[^][{} \t\n\r\"<>()]*[^][{} \t\n\r\"<>().,:!])?/?"
@@ -189,14 +168,10 @@ color body default default "(^| )_[-a-zA-Z0-9_]+_[,.?]?[ \n]"
 color body default default "[*][-[:alnum:]]+[*]"
 color body default default "[ ]_[-[:alnum:]]+_([ ]|\.)"
 
-# }}}
 
-# }}}
 
-#  {{{ Smilies
-# ------------------------------------------------------------------------
+# Smilies {{{1
 
 #color body blue color154 "[;:]-*[)>(<|]"
 #color body brightblack color154 "[)>(<|]-*[;:]"
 
-# }}}
