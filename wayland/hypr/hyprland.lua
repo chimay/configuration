@@ -855,7 +855,7 @@ end)
 -- hyprctl switchxkblayout all 0
 -- hyprctl switchxkblayout all 1
 
---hl.bind(super .. " + F10", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+hl.bind(super .. " + F11", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 
 -- monitors {{{3
 
@@ -1485,7 +1485,7 @@ elseif hostname == "outerspace" then
 	})
 	hl.device({
 		name = "at-translated-set-2-keyboard",
-		kb_layout  = "be,us",
+		kb_layout  = "be",
 		kb_variant = "",
 		kb_model   = "chromebook",
 		kb_options = "",

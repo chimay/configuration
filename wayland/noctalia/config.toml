@@ -1,6 +1,10 @@
 
 # widgets {{{1
 
+[widget.spacer]
+length = 25
+#expand = true
+
 [widget.workspaces]
 style = "regular"
 show_labels = true
@@ -14,6 +18,12 @@ show_all_outputs = true
 only_active_workspace = true
 group_by_workspace = false
 show_window_title = true
+
+[widget.keyboard_layout]
+show_glyph = true
+show_label = true
+display = "full"
+hide_when_single_layout = false
 
 [widget.clock]
 format = "{:%d %b  %H:%M }"
@@ -35,13 +45,14 @@ max_length = 700
 left = "screenshot-region"
 #left = "screenshot-fullscreen"
 
-[widget.spacer]
-length = 25
-#expand = true
-
 # [widget.gap]
 # type   = "spacer"
 # length = 24
+
+[shell.keyboard_layout.custom_labels]
+"be m s h" = "BE (hyper)"
+"Belgian" = "BE (standard)"
+"English (US)" = "US (qwerty)"
 
 [[shell.session.actions]]
 action = "suspend"
@@ -132,6 +143,7 @@ key_file = "~/.config/noctalia/storage.key"
 [notification]
 filter_order = [
 	"reminder",
+	"incoming_file",
 	"new_mail",
 	"minuter_ring",
 	"minuter",
@@ -152,6 +164,12 @@ override_duration = 12000
 enabled = true
 match_content = "Reminder"
 override_duration = 36000000
+
+[notification.filter.incoming_file]
+enabled = true
+match_content = "Incoming file"
+override_duration = 3600000
+save_history = true
 
 [notification.filter.new_mail]
 enabled = true
@@ -272,6 +290,8 @@ background_opacity = 0.5
 start = [
 	"lock_keys",
 	"spacer",
+	"keyboard_layout",
+	"spacer",
 ]
 center = [
 	"media",
@@ -316,7 +336,8 @@ pinned = [
 	#"superfile",
 	#"vifm-custom",
 	"org.kde.dolphin",
-	"thunar",
+	#"thunar",
+	"pcmanfm",
 	"org.kde.gwenview",
 	#"org.qutebrowser.qutebrowser",
 	"firefox",

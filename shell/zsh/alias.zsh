@@ -591,6 +591,7 @@ alias -s php=$BROWSER
 alias -s pdf=okular
 alias -s epub=zathura
 
+alias -s txt=less
 alias -s xz=less
 alias -s gz=less
 alias -s bz2=less
