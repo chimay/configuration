@@ -1,0 +1,42 @@
+schema_version = 1
+
+[browser]
+chooser_hidden_last = true
+chooser_show_preview = true
+chooser_sort_by = "modified"
+chooser_sort_descending = true
+chooser_start_folder = "last"
+color_scheme = "light"
+expandable_folders = true
+grid_icon_size = 96
+hidden_last = true
+preview_width = 800
+restore_last_window = true
+show_hidden = false
+show_preview = false
+show_sidebar = true
+sidebar_width = 193
+terminal_command = "xterm -e zsh"
+view_mode = "grid"
+
+    [browser.keybinds]
+    close_pane = [ "Ctrl+Alt+w", "Ctrl+BackSpace" ]
+    close_tab = [ "Ctrl+w", "Alt+BackSpace" ]
+    close_window = [ "Ctrl+Shift+w", "Escape" ]
+    duplicate_tab = [ "Ctrl+Shift+d", "Ctrl+d", "Alt+t" ]
+    focus_next = [ "Ctrl+Tab" ]
+    next_tab = [ "Ctrl+Next" ]
+    previous_tab = [ "Ctrl+Prior" ]
+    search = [ "Ctrl+f", "Ctrl+k", "Ctrl+colon" ]
+    settings = [ "Ctrl+m" ]
+    split_view = [ "F3", "Ctrl+s" ]
+    switch_area = [ "F6", "Tab" ]
+    terminal = [ "F4", "Ctrl+dollar" ]
+    toggle_hidden = [ "Ctrl+h", "Ctrl+semicolon" ]
+    toggle_preview = [ "Ctrl+p", "F12" ]
+    toggle_selection = [ "Alt+v" ]
+    toggle_sidebar = [ "Ctrl+b", "F10" ]
+    view_grid = [ "F7" ]
+    view_list = [ "F8" ]
+    view_miller = [ "F9" ]
+    zoom_reset = [ "Ctrl+0", "Ctrl+KP_0", "Ctrl+agrave" ]

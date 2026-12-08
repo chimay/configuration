@@ -49,6 +49,8 @@ left = "screenshot-region"
 # type   = "spacer"
 # length = 24
 
+# gui shell {{{1
+
 [shell.keyboard_layout.custom_labels]
 "be m s h" = "BE (hyper)"
 "Belgian" = "BE (standard)"
@@ -141,6 +143,8 @@ key_file = "~/.config/noctalia/storage.key"
 # notifications {{{1
 
 [notification]
+history_retention_hours = 8760
+#max_visible = 5
 filter_order = [
 	"reminder",
 	"incoming_file",
@@ -335,7 +339,8 @@ pinned = [
 	#"neovim-qt-lite",
 	#"superfile",
 	#"vifm-custom",
-	"org.kde.dolphin",
+	"dev.noctalia.luciole",
+	#"org.kde.dolphin",
 	#"thunar",
 	"pcmanfm",
 	"org.kde.gwenview",

@@ -52,7 +52,7 @@ color normal default default
 #color status color2 color232
 #color status color3 color232
 #color status color5 color232
-color status color12 color232
+color status color5 color232
 
 mono status reverse,bold
 
@@ -102,8 +102,8 @@ color index color240 default ~D
 
 # Message courant {{{1
 
-color indicator color5 default
-#color indicator color3 default
+#color indicator color2 default
+color indicator color3 default
 #color indicator color9 color233
 #color indicator color9 default
 

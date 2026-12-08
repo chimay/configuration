@@ -855,7 +855,7 @@ end)
 -- hyprctl switchxkblayout all 0
 -- hyprctl switchxkblayout all 1
 
-hl.bind(super .. " + F11", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+hl.bind(super .. " + F10", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 
 -- monitors {{{3
 
@@ -1025,7 +1025,7 @@ end)
 --     │
 --     └── Esc
 
-hl.bind(hyper .. " + l", hl.dsp.submap("layout"))
+hl.bind(hyper .. " + SHIFT + l", hl.dsp.submap("layout"))
 
 hl.define_submap("layout", function()
 	hl.bind("M", function()
@@ -1240,7 +1240,7 @@ hl.bind(super .. " + CONTROL + M", hl.dsp.exec_cmd("zen-minuter.zsh"))
 hl.bind(super .. " + CONTROL + N", hl.dsp.exec_cmd("run-neovim-server.sh & sleep 2 ; run-neovim-qt-client.sh"))
 
 hl.bind(super .. " + CONTROL + section", hl.dsp.exec_cmd("run-vifm.zsh"))
-hl.bind(super .. " + CONTROL + F", hl.dsp.exec_cmd("dolphin || thunar || caja || pcmanfm"))
+hl.bind(super .. " + CONTROL + F", hl.dsp.exec_cmd("luciole || dolphin || thunar || caja || pcmanfm"))
 hl.bind(super .. " + SHIFT + F", hl.dsp.exec_cmd("kitty --single-instance spf ~/racine"))
 
 hl.bind(super .. " + CONTROL + I", hl.dsp.exec_cmd("gwenview"))
@@ -1317,16 +1317,16 @@ end)
 
 -- mako {{{3
 
---hl.bind(super .. " + F10", hl.dsp.exec_cmd("makoctl reload"))
+--hl.bind(super .. " + F..", hl.dsp.exec_cmd("makoctl reload"))
 
--- hl.bind(super .. " + F10", hl.dsp.exec_cmd("makoctl history | rofi -dmenu"))
--- hl.bind(super .. " + F11", hl.dsp.exec_cmd("makoctl restore"))
--- hl.bind(super .. " + F12", hl.dsp.exec_cmd("makoctl dismiss --all"))
+-- hl.bind(super .. " + F..", hl.dsp.exec_cmd("makoctl history | rofi -dmenu"))
+-- hl.bind(super .. " + F..", hl.dsp.exec_cmd("makoctl restore"))
+-- hl.bind(super .. " + F..", hl.dsp.exec_cmd("makoctl dismiss --all"))
 
 -- dunst {{{3
 
--- hl.bind(super .. " + F11", hl.dsp.exec_cmd("dunstctl history-pop"))
--- hl.bind(super .. " + F12", hl.dsp.exec_cmd("dunstctl close-all"))
+-- hl.bind(super .. " + F..", hl.dsp.exec_cmd("dunstctl history-pop"))
+-- hl.bind(super .. " + F..", hl.dsp.exec_cmd("dunstctl close-all"))
 
 -- clipboard {{{2
 
@@ -1549,12 +1549,13 @@ end
 if hl.dsp.exec_cmd("pgrep -af noctalia >/dev/null") then
 	hl.bind(hyper .. " + ugrave", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
 	hl.bind(hyper .. " + mu", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-	hl.bind("CONTROL + F12", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 	hl.bind(hyper .. " + Z", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 	hl.bind(hyper .. " + B", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
+	hl.bind(hyper .. " + D", hl.dsp.exec_cmd("noctalia msg dock-toggle"))
+	hl.bind("CONTROL + F12", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 	hl.bind(hyper .. " + C", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 	hl.bind(hyper .. " + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
-	hl.bind(hyper .. " + D", hl.dsp.exec_cmd("noctalia msg dock-toggle"))
+	hl.bind(hyper .. " + L", hl.dsp.exec_cmd("noctalia msg nightlight-toggle"))
 	hl.bind(hyper .. " + SHIFT + D", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"))
 	hl.bind(super .. " + F12", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
 	hl.bind(hyper .. " + K", hl.dsp.exec_cmd("noctalia msg session lock"))
