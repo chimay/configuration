@@ -175,11 +175,11 @@ launcher = ["ctrl+!"]
 # -- goto session, workspace, window
 goto_picker = ["super+§"]
 # -- goto session
-prefix_session_switcher = ["alt+§"]
+prefix_session_switcher = ["ctrl+§"]
 # -- goto workspace
-prefix_workspace_switcher = ["ctrl+§"]
+prefix_workspace_switcher = ["alt+§"]
 # -- edit window history
-edit_scrollback = ["super+)"]
+edit_scrollback = ["super+è"]
 # -- focus windows
 terminal_focus_left = ["ctrl+left"]
 terminal_focus_right = ["ctrl+right"]
@@ -250,10 +250,12 @@ switch_workspace_9 = ["9"]
 #move_and_follow_9 = ["9"]
 
 [keybindings.terminal_mode]
-terminal_scroll_down = []
-terminal_scroll_up = []
+terminal_prev_window = []
+terminal_next_window = []
 terminal_focus_left = []
 terminal_focus_right = []
+terminal_scroll_down = []
+terminal_scroll_up = []
 terminal_scroll_page_up = []
 terminal_scroll_page_down = []
 
