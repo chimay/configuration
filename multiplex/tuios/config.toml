@@ -175,9 +175,9 @@ launcher = ["ctrl+!"]
 # -- goto session, workspace, window
 goto_picker = ["super+§"]
 # -- goto session
-prefix_session_switcher = ["ctrl+§"]
+prefix_session_switcher = ["alt+§"]
 # -- goto workspace
-prefix_workspace_switcher = ["alt+§"]
+prefix_workspace_switcher = ["ctrl+§"]
 # -- edit window history
 edit_scrollback = ["super+è"]
 # -- focus windows

@@ -1,26 +1,52 @@
 # vim: set filetype=conf:
 
+# options {{{1
+
 set autocalc
 
 nnoremap ";" "/"
 
-color "type=HEADINGS fg=DEFAULT_COLOR bg=DEFAULT_COLOR reverse=1"
-color "type=CELL_SELECTION fg=DEFAULT_COLOR bg=DEFAULT_COLOR bold=1"
-color "type=CELL_SELECTION_SC fg=DEFAULT_COLOR bg=DEFAULT_COLOR standout=1 bold=1"
-# color "type=INPUT fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-# color "type=NORMAL fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
+# theme {{{1
 
-color "type=WELCOME fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=INFO_MSG fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=ERROR_MSG fg=RED bg=DEFAULT_COLOR"
+# golden night {{{2
 
-color "type=MODE fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=NUMB fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=STRG fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=DATEF fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=EXPRESSION fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=CELL_ERROR fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=CELL_NEGATIVE fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=CELL_ID fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=CELL_FORMAT fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
-color "type=CELL_CONTENT fg=DEFAULT_COLOR bg=DEFAULT_COLOR"
+#REDEFINE_COLOR "BLACK" 8 7 6
+REDEFINE_COLOR "BLACK" 0 0 0
+REDEFINE_COLOR "WHITE" 214 197 165
+REDEFINE_COLOR "RED" 155 60 17
+REDEFINE_COLOR "GREEN" 139 123 69
+REDEFINE_COLOR "YELLOW" 176 122 50
+REDEFINE_COLOR "BLUE" 139 90 50
+REDEFINE_COLOR "CYAN" 160 128 80
+REDEFINE_COLOR "MAGENTA" 155 107 47
+
+DEFINE_COLOR "brown" 91 60 17
+DEFINE_COLOR "darkbrown" 23 17 10
+DEFINE_COLOR "orange" 176 74 24
+
+color "type=DEFAULT fg=brown bg=BLACK"
+color "type=NORMAL fg=brown bg=BLACK"
+color "type=GRID_EVEN fg=brown bg=BLACK"
+color "type=GRID_ODD fg=brown bg=BLACK"
+
+color "type=HEADINGS fg=brown bg=darkbrown bold=1"
+color "type=HEADINGS_ODD fg=brown bg=darkbrown bold=1"
+
+color "type=CELL_SELECTION fg=YELLOW bg=brown bold=0"
+color "type=CELL_SELECTION_SC fg=YELLOW bg=brown bold=0"
+
+color "type=NUMB fg=brown bg=BLACK"
+color "type=STRG fg=brown bg=BLACK"
+color "type=DATEF fg=YELLOW bg=BLACK"
+color "type=CELL_NEGATIVE fg=RED bg=BLACK"
+color "type=EXPRESSION fg=YELLOW bg=BLACK"
+
+color "type=MODE fg=YELLOW bg=BLACK"
+color "type=INPUT fg=WHITE bg=darkbrown"
+color "type=INFO_MSG fg=GREEN bg=BLACK"
+color "type=ERROR_MSG fg=WHITE bg=RED bold=1"
+color "type=WELCOME fg=YELLOW bg=BLACK"
+color "type=CELL_ID fg=YELLOW bg=BLACK"
+color "type=CELL_FORMAT fg=CYAN bg=BLACK"
+color "type=CELL_CONTENT fg=WHITE bg=BLACK"
+color "type=HELP_HIGHLIGHT fg=BLACK bg=YELLOW"
