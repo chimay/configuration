@@ -1264,6 +1264,12 @@ fi
 
 #source ~/racine/config/terminal/theme/golden-night.sh
 
+# umbriel {{{1
+
+# -- in ~/racine/fun/zsh/completion/winman/_umbriel
+
+#eval "$(umbriel completions zsh)"
+
 # archlinux pkgfile {{{1
 
 [ $OPERASYS = archlinux ] && source /usr/share/doc/pkgfile/command-not-found.zsh

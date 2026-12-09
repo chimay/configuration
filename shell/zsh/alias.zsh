@@ -538,6 +538,7 @@ alias we=wego
 
 alias hc=herbstclient
 alias hl=hyprctl
+alias um=umbriel
 
 # applications {{{1
 

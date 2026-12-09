@@ -1,0 +1,721 @@
+
+# documentation {{{1
+
+# Umbriel starting configuration
+#
+# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
+# file is saved. Check edits with `umbriel config validate`.
+#
+# Complete reference: https://docs.noctalia.dev/umbriel/
+#
+# Commented settings below are examples, not built-in defaults.
+
+# include {{{1
+
+# ==============================================================================
+# Includes
+
+# Optional split configuration
+# https://docs.noctalia.dev/umbriel/configuration/#include
+
+[include]
+files = []
+
+[include.optional]
+files = []
+
+# general {{{1
+
+[general]
+mod_key = "Super"
+autostart = [
+	"noctalia",
+	"umbriel-autoscripts.sh",
+]
+xwayland = true
+xwayland_native_resolution = false
+xwayland_xsettings = true
+#xwayland_primary_output = ""
+show_cheatsheet = false
+focus_on_activate = false
+attach_modal_dialogs = true
+honor_restored_maximize = false
+
+# events {{{1
+
+# [events]
+# lid_close = "umbriel msg output-disable eDP-1"
+# lid_open = "umbriel msg output-enable eDP-1"
+
+# outputs {{{1
+
+[output.eDP-1]
+cyclic_workspaces = true
+# workspace_axis = "vertical"
+# workspace_axis = "horizontal"
+
+# ==============================================================================
+# Outputs
+# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
+# https://docs.noctalia.dev/umbriel/outputs/
+
+# [output.DP-1]
+# mode = "2560x1440@144"
+# position = [0, 0]
+# scale = 1.25
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+
+# input {{{1
+
+[input]
+middle_click_paste = false
+
+# keyboard {{{2
+
+[input.keyboard]
+layout = "belge-meta-super-hyper,be,us"
+#layout = "be"
+variant = ""
+options = ""
+model = ""
+repeat_rate = 25
+repeat_delay = 600
+numlock_toggle = true
+track_layout = "global"
+
+# mouse {{{2
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+sensitivity = 0.0
+
+# touchpad {{{2
+
+[input.touchpad]
+tap = true
+natural_scroll = false
+left_handed = false
+
+# Touchpad swipes per finger count and direction: "workspaces", "overview",
+# "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
+
+# [input.touchpad.gestures.four_finger]
+# up = "overview"
+# down = "overview_spread"
+
+# focus {{{2
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+
+[input.focus]
+follows_mouse = "off"
+#follows_mouse = "sloppy"
+#follows_mouse = "always"
+
+# workspaces {{{1
+
+[[workspace]]
+name = "term"
+layout.mode = "master"
+
+[[workspace]]
+name = "view"
+layout.mode = "master"
+#layout.mode = "scrolling"
+
+[[workspace]]
+name = "edit"
+layout.mode = "master"
+
+[[workspace]]
+name = "system"
+layout.mode = "master"
+
+[[workspace]]
+name = "browser"
+layout.mode = "master"
+#layout.mode = "scrolling"
+
+[[workspace]]
+name = "office"
+layout.mode = "master"
+
+[[workspace]]
+name = "artisan"
+layout.mode = "master"
+
+[[workspace]]
+name = "video"
+layout.mode = "master"
+
+[[workspace]]
+name = "game"
+layout.mode = "master"
+
+# appearance {{{1
+
+# generic {{{2
+
+[appearance]
+border_width = 2
+outer_border_width = 0
+
+# tab bar {{{2
+
+[appearance.tab_bar]
+style = "titles"
+#style = "indicator"
+height = 24
+gap = -1
+font = "sans 12"
+visible = true
+hide_when_single = false
+max_tabs = 6
+overflow = "scroll"
+
+# colors {{{1
+
+# borders {{{2
+
+[colors.border]
+focused = "#7B3C11FF"
+unfocused = "#5B3C11FF"
+outer = "#080706FF"
+
+# tab groups {{{2
+
+[colors.tab_bar]
+background = "#17110AFF"
+text = "#9B6B2FFF"
+
+active = "#5B3C11FF"
+active_text = "#D6C5A5FF"
+
+active_unfocused = "#5B3C1177"
+active_unfocused_text = "#D6C5A577"
+
+urgent = "#B04A18FF"
+urgent_text = "#080706FF"
+
+# opacity {{{2
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 300
+curve = "easeinoutcubic"
+# layout {{{1
+
+[layout]
+mode = "master"
+# mode = "scrolling"
+# mode = "dwindle"
+# mode = "stacking"
+extent_presets = [0.382, 0.5, 0.618]
+gap = 12
+
+# master {{{2
+
+[layout.master]
+position = "left"
+default_width_fraction = 0.618
+new_on_top = true
+new_becomes_master = false
+
+# scrolling {{{2
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+# Center the window picked in the overview, as column-center would.
+# center_on_overview_select = true
+
+# stacking {{{2
+
+[layout.stacking]
+# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+# What each drop zone does with a window dropped on it: "region" puts it in the zone's
+# half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
+# The keys are the region names window-set-region uses.
+# [layout.stacking.drop_zone_actions]
+# top = "maximize"
+
+# tabs {{{2
+
+# A tab group shows one window at a time below a bar of titles, and stacks and
+# resizes like any row of its column. Mod+W tabs the focused window with the
+# windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
+# window into one. Click, scroll, or drag a title to switch, reorder, or pull it
+# out.
+
+[layout.tabs]
+default_display = "normal"
+#default_display = "tabbed"
+new_tab_position = "after_active"
+wrap_focus = true
+middle_click_closes = false
+
+# rules {{{1
+
+# windows {{{2
+
+# ==============================================================================
+# Window rules
+# Rules combine in order, with later values overriding earlier ones.
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+# workspaces {{{3
+
+[[window_rule]]
+match.app_id = "^org.kde.okular$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^org.gnome.Evince$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^org.pwmt.zathura$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^npdf$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^org.kde.gwenview$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^Sxiv$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^Nsxiv$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^imv$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^vimiv$"
+default_workspace = "view"
+
+[[window_rule]]
+match.app_id = "^nvim-qt$"
+default_workspace = "edit"
+
+[[window_rule]]
+match.app_id = "^org.qutebrowser.qutebrowser$"
+default_workspace = "browser"
+
+[[window_rule]]
+match.app_id = "^firefox$"
+default_workspace = "browser"
+
+[[window_rule]]
+match.app_id = "^libreoffice-startcenter$"
+default_workspace = "office"
+
+[[window_rule]]
+match.app_id = "^org.frescobaldi.frescobaldi$"
+default_workspace = "artisan"
+
+[[window_rule]]
+match.app_id = "^Musescore4$"
+default_workspace = "artisan"
+
+[[window_rule]]
+match.app_id = "^vlc$"
+default_workspace = "video"
+
+[[window_rule]]
+match.app_id = "^freetube$"
+default_workspace = "video"
+
+[[window_rule]]
+match.app_id = "^wesnoth$"
+default_workspace = "game"
+
+[[window_rule]]
+match.app_id = "^freeciv-gtk3.22$"
+default_workspace = "game"
+
+# floating {{{3
+
+[[window_rule]]
+match.title = "floating-term"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "kitty-dropdown"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "calc"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "journal"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "wiremix"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "pulsemixer"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "ncmpcpp"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "rmpc"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.title = "zshrun"
+default_floating = true
+default_floating_size_px = { width = 700, height = 120 }
+
+[[window_rule]]
+match.title = "zshrunterm"
+default_floating = true
+default_floating_size_px = { width = 700, height = 120 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.is_maximized_to_edges = true
+title_bar = "off"
+
+# focus {{{3
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.7
+
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
+
+# layers {{{2
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# overview {{{1
+
+# ==============================================================================
+# Overview
+# Built-in overview and animation values are used. The top-left hot corner opens
+# the overview after a short delay.
+# Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
+# Spread: https://docs.noctalia.dev/umbriel/spread-overview/
+# Animation: https://docs.noctalia.dev/umbriel/animation/
+
+[overview]
+zoom = 0.5
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+titles = true
+close_buttons = true
+shortcut_keys = "1234567890"
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# Window-rule opacity and blur fade on focus changes by default. Disable this
+# independently of border fades, or choose its own duration and curve.
+# [animation.windows_opacity]
+# enabled = true
+# curve = "spring:1,900"
+# duration_ms = 250 # For non-spring curves; a spring sets its own length.
+
+# A minimizing floating window fades out while it shrinks toward the bottom
+# center of its output; a restore plays the same timeline back.
+# [animation.windows_minimize]
+# enabled = true
+# curve = "spring:1,1200"
+# scale = 0.5 # 1.0 fades without shrinking.
+
+# Optional live workspace reveal (see docs/user/animation.md).
+# Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
+# [animation.workspaces]
+# style = "reveal"          # Default: "slide"
+# effect = "workspace_wipe"
+# duration_ms = 300
+# curve = "easeout"
+
+# Shade over a window while a modal dialog is attached to it.
+# [animation.dialogs]
+# dim = 0.3
+
+# Darken unfocused windows. For translucent unfocused windows, use a window rule
+# with match.is_focused = false and opacity instead.
+# [animation.dim_unfocused]
+# dim = 0.2
+
+# Darken the output below a launcher while it is visible:
+# [[layer_rule]]
+# match.namespace = "^vicinae$"
+# dim_behind = 0.5
+# Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
+
+# Keep notifications visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
+# [[layer_rule]]
+# match.namespace = "^noctalia-notification$"
+# block_capture = true
+
+# keybinds {{{1
+
+[keybinds]
+
+# help {{{2
+
+"Mod+H" = "cheatsheet-toggle"
+
+# keyboard layout {{{2
+
+"Mod+K" = "keyboard-layout-next"
+
+# terminals {{{2
+
+"Mod+Return" = { action = "spawn kitty --single-instance", repeat = false }
+
+# launchers {{{2
+
+"Mod+colon" = "spawn zshrun.sh"
+"Mod+equal" = "spawn zshrunterm.sh"
+"Mod+dollar" = "spawn rofi-run.zsh"
+
+# umbriel {{{2
+
+"Mod+Delete" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = "session-quit"
+
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# noctalia {{{2
+
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+
+"Mod+ugrave" = "spawn noctalia msg panel-toggle control-center"
+"Mod+mu" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Z" = "spawn noctalia msg settings-toggle"
+"Mod+B" = "spawn noctalia msg bar-toggle"
+"Mod+D" = "spawn noctalia msg dock-toggle"
+"Mod+C" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+L" = "spawn noctalia msg nightlight-toggle"
+"Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
+"Mod+F12" = "spawn noctalia msg notification-clear-active"
+"Mod+Shift+K" = "spawn noctalia msg session lock"
+"Mod+Q" = "spawn noctalia msg panel-toggle session"
+
+"Ctrl+F12" = { action = "overview-toggle", repeat = false }
+"Ctrl+F11" = { action = "overview-toggle spread", repeat = false }
+
+#"Ctrl+F12" = "spawn noctalia msg window-switcher hold"
+
+# windows {{{2
+
+# focus {{{3
+
+"Mod+minus" = "window-focus-last"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+# "Mod+WheelUp" = "window-focus-left"
+# "Mod+WheelDown" = "window-focus-right"
+
+# "Mod+F1" = "window-focus-next"
+
+# moving {{{3
+
+"Mod+Shift+Left"  = "window-move-left"
+"Mod+Shift+Right" = "window-move-right"
+"Mod+Shift+Up"    = "window-move-up"
+"Mod+Shift+Down"  = "window-move-down"
+
+"Mod+Shift+Page_Up" = "column-move-left"
+"Mod+Shift+Page_Down" = "column-move-right"
+
+"Mod+End" = "spawn umbriel-swap-down-and-focus-up.sh"
+"Mod+Home" = "window-swap-up"
+
+# resizing {{{3
+
+"Mod+Ctrl+Left" = "window-modify-primary-extent -0.02"
+"Mod+Ctrl+Right" = "window-modify-primary-extent +0.02"
+
+#"Mod+Alt+R" = "window-cycle-primary-extent"
+
+"Mod+Ctrl+Up" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Down" = "window-modify-secondary-extent +0.02"
+
+# floating {{{3
+
+"Mod+F" = { action = "window-toggle-floating", repeat = false }
+"Mod+Alt+F" = { action = "window-focus-switch-floating", repeat = false }
+
+# pinned {{{3
+
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+
+# maximize {{{3
+
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+M" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+Alt+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+
+# zoom {{{3
+
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+# tabs groups {{{2
+
+"Mod+Shift+Tab" = { action = "column-toggle-tabbed", repeat = false }
+
+"Mod+Tab" = "column-focus-tab-next"
+"Mod+Backspace"  = "column-focus-tab-previous"
+
+# workspaces {{{2
+
+"Mod+F1" = "workspace-switch term"
+"Mod+F2" = "workspace-switch view"
+"Mod+F3" = "workspace-switch edit"
+"Mod+F4" = "workspace-switch system"
+"Mod+F5" = "workspace-switch browser"
+"Mod+F6" = "workspace-switch office"
+"Mod+F7" = "workspace-switch artisan"
+"Mod+F8" = "workspace-switch video"
+"Mod+F9" = "workspace-switch game"
+
+"Mod+Shift+F1" = "window-move-to-workspace term"
+"Mod+Shift+F2" = "window-move-to-workspace view"
+"Mod+Shift+F3" = "window-move-to-workspace edit"
+"Mod+Shift+F4" = "window-move-to-workspace system"
+"Mod+Shift+F5" = "window-move-to-workspace browser"
+"Mod+Shift+F6" = "window-move-to-workspace office"
+"Mod+Shift+F7" = "window-move-to-workspace artisan"
+"Mod+Shift+F8" = "window-move-to-workspace video"
+"Mod+Shift+F9" = "window-move-to-workspace game"
+
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+
+"Mod+asciicircum" = "workspace-focus-last"
+
+# scratchpad {{{2
+
+"Shift+F12" = "scratchpad-toggle"
+
+"Alt+F12" = "scratchpad-focus-next"
+
+"Mod+Shift+F12" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+F12" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# multimedia {{{2
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# applications {{{2
+
+"Mod+Ctrl+F" = "spawn luciole"
+"Mod+Ctrl+section" = "spawn run-vifm.zsh"
+"Mod+Shift+F" = "spawn kitty --single-instance spf ~/racine"
+"Mod+Ctrl+I" = "spawn gwenview"
+"Mod+Ctrl+N" = "spawn run-neovim.sh"
+"Mod+Ctrl+Q" = "spawn ram-cache.sh qutebrowser"
+"Mod+Ctrl+L" = "spawn ram-cache.sh ladybird"
+"Mod+Ctrl+W" = "spawn ram-cache.sh waterfox"
+
+"Mod+Ctrl+Y" = "spawn run-freetube.sh"
+
+"Mod+X" = "spawn pass-rofi.bash"
+
+# submaps {{{2
+
+# terminals {{{3
+
+"Mod+T" = { action = "submap terminals", repeat = false }
+
+"submap[terminals],K" = { action = "spawn kitty --single-instance", submap = "reset" }
+"submap[terminals],O" = { action = "spawn run-tuios.sh", submap = "reset" }
+"submap[terminals],H" = { action = "spawn run-herdr.sh", submap = "reset" }
+"submap[terminals],Z" = { action = "spawn run-zellij.sh", submap = "reset" }
+"submap[terminals],T" = { action = "spawn run-tmux.sh", submap = "reset" }
+
+"submap[terminals],Escape" = "submap reset"

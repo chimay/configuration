@@ -77,12 +77,12 @@ path+=(/var/lib/flatpak/exports/bin)
 
 # wayland {{{1
 
-if [[ "$(tty)" = "/dev/tty6" ]] && \
-	[[ -z "$DISPLAY" ]] && \
-	[[ -z "$WAYLAND_DISPLAY" ]]
-then
-	start-hyprland
-fi
+# if [[ "$(tty)" = "/dev/tty6" ]] && \
+# 	[[ -z "$DISPLAY" ]] && \
+# 	[[ -z "$WAYLAND_DISPLAY" ]]
+# then
+# 	start-hyprland
+# fi
 
 # if [[ "$(tty)" = "/dev/tty6" ]] && \
 # 	[[ -z "$DISPLAY" ]] && \

@@ -58,15 +58,15 @@ left = "screenshot-region"
 
 [[shell.session.actions]]
 action = "suspend"
-command = "~/racine/shell/wayland/hypr-suspend.zsh >> ~/log/hypr-suspend.log 2>&1"
+command = "~/racine/shell/wayland/wayland-suspend.zsh >> ~/log/wayland-suspend.log 2>&1"
 
 [[shell.session.actions]]
 action = "logout"
-command = "~/racine/shell/wayland/hypr-logout.zsh >> ~/log/hypr-logout.log 2>&1"
+command = "~/racine/shell/wayland/wayland-logout.zsh >> ~/log/wayland-logout.log 2>&1"
 
 [[shell.session.actions]]
 action = "shutdown"
-command = "~/racine/shell/wayland/hypr-poweroff.zsh >> ~/log/hypr-poweroff.log 2>&1"
+command = "~/racine/shell/wayland/wayland-poweroff.zsh >> ~/log/wayland-poweroff.log 2>&1"
 
 [[shell.session.actions]]
 action = "shutdown"
