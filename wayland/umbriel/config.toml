@@ -388,6 +388,11 @@ default_floating = true
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
+match.app_id = "com.github.hluk.copyq"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
 match.title = "zshrun"
 default_floating = true
 default_floating_size_px = { width = 700, height = 120 }
@@ -423,6 +428,8 @@ match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
+
+# maximized {{{3
 
 [[window_rule]]
 match.is_maximized_to_edges = true
@@ -541,12 +548,13 @@ action = "overview-open"
 # terminals {{{2
 
 "Mod+Return" = { action = "spawn kitty --single-instance", repeat = false }
+"Mod+Dollar" = { action = "spawn kitty --single-instance --title kitty-dropdown", repeat = false }
 
 # launchers {{{2
 
 "Mod+colon" = "spawn zshrun.sh"
-"Mod+equal" = "spawn zshrunterm.sh"
-"Mod+dollar" = "spawn rofi-run.zsh"
+"Mod+semicolon" = "spawn zshrunterm.sh"
+"Mod+equal" = "spawn rofi-run.zsh"
 
 # umbriel {{{2
 
@@ -555,31 +563,9 @@ action = "overview-open"
 
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-# noctalia {{{2
+# windows {{{3
 
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-
-"Mod+ugrave" = "spawn noctalia msg panel-toggle control-center"
-"Mod+mu" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Z" = "spawn noctalia msg settings-toggle"
-"Mod+B" = "spawn noctalia msg bar-toggle"
-"Mod+D" = "spawn noctalia msg dock-toggle"
-"Mod+C" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
-"Mod+L" = "spawn noctalia msg nightlight-toggle"
-"Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
-"Mod+F12" = "spawn noctalia msg notification-clear-active"
-"Mod+Shift+K" = "spawn noctalia msg session lock"
-"Mod+Q" = "spawn noctalia msg panel-toggle session"
-
-"Ctrl+F12" = { action = "overview-toggle", repeat = false }
-"Ctrl+F11" = { action = "overview-toggle spread", repeat = false }
-
-#"Ctrl+F12" = "spawn noctalia msg window-switcher hold"
-
-# windows {{{2
-
-# focus {{{3
+# focus {{{4
 
 "Mod+minus" = "window-focus-last"
 
@@ -593,7 +579,7 @@ action = "overview-open"
 
 # "Mod+F1" = "window-focus-next"
 
-# moving {{{3
+# moving {{{4
 
 "Mod+Shift+Left"  = "window-move-left"
 "Mod+Shift+Right" = "window-move-right"
@@ -606,7 +592,7 @@ action = "overview-open"
 "Mod+End" = "spawn umbriel-swap-down-and-focus-up.sh"
 "Mod+Home" = "window-swap-up"
 
-# resizing {{{3
+# resizing {{{4
 
 "Mod+Ctrl+Left" = "window-modify-primary-extent -0.02"
 "Mod+Ctrl+Right" = "window-modify-primary-extent +0.02"
@@ -616,35 +602,35 @@ action = "overview-open"
 "Mod+Ctrl+Up" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Down" = "window-modify-secondary-extent +0.02"
 
-# floating {{{3
+# floating {{{4
 
 "Mod+F" = { action = "window-toggle-floating", repeat = false }
 "Mod+Alt+F" = { action = "window-focus-switch-floating", repeat = false }
 
-# pinned {{{3
+# pinned {{{4
 
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 
-# maximize {{{3
+# maximize {{{4
 
 "Mod+M" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+M" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+Alt+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 
-# zoom {{{3
+# zoom {{{4
 
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
 
-# tabs groups {{{2
+# tabs groups {{{3
 
 "Mod+Shift+Tab" = { action = "column-toggle-tabbed", repeat = false }
 
 "Mod+Tab" = "column-focus-tab-next"
 "Mod+Backspace"  = "column-focus-tab-previous"
 
-# workspaces {{{2
+# workspaces {{{3
 
 "Mod+F1" = "workspace-switch term"
 "Mod+F2" = "workspace-switch view"
@@ -671,7 +657,7 @@ action = "overview-open"
 
 "Mod+asciicircum" = "workspace-focus-last"
 
-# scratchpad {{{2
+# scratchpad {{{3
 
 "Shift+F12" = "scratchpad-toggle"
 
@@ -680,7 +666,29 @@ action = "overview-open"
 "Mod+Shift+F12" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+F12" = { action = "window-restore-from-scratchpad", repeat = false }
 
-# multimedia {{{2
+# noctalia {{{2
+
+#"Mod" = "spawn noctalia msg panel-toggle launcher"
+
+"Mod+ugrave" = "spawn noctalia msg panel-toggle control-center"
+"Mod+mu" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Z" = "spawn noctalia msg settings-toggle"
+"Mod+B" = "spawn noctalia msg bar-toggle"
+"Mod+D" = "spawn noctalia msg dock-toggle"
+"Mod+C" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+L" = "spawn noctalia msg nightlight-toggle"
+"Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
+"Mod+Shift+K" = "spawn noctalia msg session lock"
+"Mod+Q" = "spawn noctalia msg panel-toggle session"
+
+"Mod+F12" = { action = "overview-toggle", repeat = false }
+"Mod+F11" = { action = "overview-toggle spread", repeat = false }
+"Mod+F10" = "spawn noctalia msg notification-clear-active"
+
+#"Ctrl+F12" = "spawn noctalia msg window-switcher hold"
+
+# multimedia {{{3
 
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
@@ -691,7 +699,14 @@ action = "overview-open"
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
+# clipboard {{{3
+
+"Mod+ccedilla" = "spawn rofi-cliphist.sh"
+"Mod+agrave" = "spawn copyq toggle"
+
 # applications {{{2
+
+"Mod+Ctrl+Equal" = "spawn kitty --single-instance --title calc calc"
 
 "Mod+Ctrl+F" = "spawn luciole"
 "Mod+Ctrl+section" = "spawn run-vifm.zsh"
@@ -713,9 +728,91 @@ action = "overview-open"
 "Mod+T" = { action = "submap terminals", repeat = false }
 
 "submap[terminals],K" = { action = "spawn kitty --single-instance", submap = "reset" }
+"submap[terminals],A" = { action = "spawn alacritty", submap = "reset" }
+
+"submap[terminals],F" = { action = "spawn footclient", submap = "reset" }
+"submap[terminals],W" = { action = "spawn wezterm", submap = "reset" }
+"submap[terminals],C" = { action = "spawn xfce4-terminal", submap = "reset" }
+
+"submap[terminals],X" = { action = "spawn xterm", submap = "reset" }
+"submap[terminals],U" = { action = "spawn urxvtc", submap = "reset" }
+
 "submap[terminals],O" = { action = "spawn run-tuios.sh", submap = "reset" }
 "submap[terminals],H" = { action = "spawn run-herdr.sh", submap = "reset" }
 "submap[terminals],Z" = { action = "spawn run-zellij.sh", submap = "reset" }
 "submap[terminals],T" = { action = "spawn run-tmux.sh", submap = "reset" }
 
 "submap[terminals],Escape" = "submap reset"
+"submap[terminals],Return" = "submap reset"
+
+# resize {{{3
+
+"Mod+Ctrl+R" = { action = "submap resize", repeat = false }
+
+"submap[resize],Left" = "window-modify-primary-extent -0.02"
+"submap[resize],Right" = "window-modify-primary-extent +0.02"
+"submap[resize],Up" = "window-modify-secondary-extent -0.02"
+"submap[resize],Down" = "window-modify-secondary-extent +0.02"
+
+"submap[resize],H" = "window-modify-primary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
+"submap[resize],K" = "window-modify-secondary-extent -0.02"
+"submap[resize],J" = "window-modify-secondary-extent +0.02"
+
+"submap[resize],Escape" = "submap reset"
+"submap[resize],Return" = "submap reset"
+
+# wallpaper {{{3
+
+"Mod+W" = { action = "submap wallpaper", repeat = false }
+
+"submap[wallpaper],L" = { action = "spawn less-log.sh +G ~/log/wallpaper.log", submap = "reset" }
+"submap[wallpaper],R" = { action = "spawn pkill -10 -f wallpaper.zsh", submap = "reset" }
+"submap[wallpaper],N" = { action = "spawn pkill -12 -f wallpaper.zsh", submap = "reset" }
+"submap[wallpaper],E" = { action = "spawn eval-wallpaper.zsh", submap = "reset" }
+
+"submap[wallpaper],Escape" = "submap reset"
+"submap[wallpaper],Return" = "submap reset"
+
+# multimedia {{{3
+
+"Mod+Space" = { action = "submap multimedia", repeat = false }
+
+"submap[multimedia],M" = { action = "spawn kitty --single-instance --title pulsemixer pulsemixer", submap = "reset" }
+"submap[multimedia],Shift+M" = { action = "spawn kitty --single-instance --title pulsemixer pipemixer", submap = "reset" }
+"submap[multimedia],W" = { action = "spawn kitty --single-instance --title wiremix wiremix", submap = "reset" }
+"submap[multimedia],V" = { action = "spawn pavucontrol-qt", submap = "reset" }
+"submap[multimedia],Y" = { action = "spawn hyprpwcenter", submap = "reset" }
+"submap[multimedia],H" = { action = "spawn helvum", submap = "reset" }
+"submap[multimedia],T" = { action = "spawn kitty --single-instance --title ncmpcpp ncmpcpp", submap = "reset" }
+"submap[multimedia],R" = { action = "spawn kitty --single-instance --title rmpc rmpc", submap = "reset" }
+"submap[multimedia],C" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset" }
+"submap[multimedia],Space" = { action = "spawn mpc toggle", submap = "reset" }
+"submap[multimedia],N" = { action = "spawn mpc next", submap = "reset" }
+"submap[multimedia],P" = { action = "spawn mpc prev", submap = "reset" }
+"submap[multimedia],Backspace" = { action = "spawn mpc -q seek 0:0", submap = "reset" }
+"submap[multimedia],F" = { action = "spawn mpc -q seek +1:00", submap = "reset" }
+"submap[multimedia],B" = { action = "spawn mpc -q seek -1:00", submap = "reset" }
+"submap[multimedia],E" = { action = "spawn eval-song.zsh", submap = "reset" }
+"submap[multimedia],Up" = "spawn pamixer --increase 5"
+"submap[multimedia],Down" = "spawn pamixer --decrease 5"
+"submap[multimedia],Right" = "spawn pamixer --increase 10"
+"submap[multimedia],Left" = "spawn pamixer --decrease 10"
+
+"submap[multimedia],Escape" = "submap reset"
+"submap[multimedia],Return" = "submap reset"
+
+# brightness {{{3
+
+"Mod+S" = { action = "submap brightness", repeat = false }
+
+"submap[brightness],0" = "spawn brightnessctl set 100%"
+"submap[brightness],kp_0" = "spawn brightnessctl set 100%"
+"submap[brightness],Up" = "spawn brightnessctl set +5%"
+"submap[brightness],Down" = "spawn brightnessctl set 5%-"
+"submap[brightness],Right" = "spawn brightnessctl set +10%"
+"submap[brightness],Left" = "spawn brightnessctl set 10%-"
+"submap[brightness],N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+
+"submap[brightness],Escape" = "submap reset"
+"submap[brightness],Return" = "submap reset"

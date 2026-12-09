@@ -1070,10 +1070,10 @@ hl.define_submap("master", function()
 end)
 
 hl.define_submap("tabbed", function()
-    hl.bind("N", hl.dsp.layout("cyclenext"))
-    hl.bind("P", hl.dsp.layout("cycleprev"))
+	hl.bind("N", hl.dsp.layout("cyclenext"))
+	hl.bind("P", hl.dsp.layout("cycleprev"))
 	hl.bind("escape", hl.dsp.submap("reset"))
-    hl.bind("return", hl.dsp.submap("reset"))
+	hl.bind("return", hl.dsp.submap("reset"))
 end)
 
 hl.define_submap("dwindle", function()
