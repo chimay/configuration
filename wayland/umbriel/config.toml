@@ -808,17 +808,21 @@ action = "overview-open"
 "submap[multimedia],Escape" = "submap reset"
 "submap[multimedia],Return" = "submap reset"
 
-# brightness {{{3
+# screen {{{3
 
-"Mod+S" = { action = "submap brightness", repeat = false }
+"Mod+S" = { action = "submap screen", repeat = false }
 
-"submap[brightness],0" = "spawn brightnessctl set 100%"
-"submap[brightness],kp_0" = "spawn brightnessctl set 100%"
-"submap[brightness],Up" = "spawn brightnessctl set +5%"
-"submap[brightness],Down" = "spawn brightnessctl set 5%-"
-"submap[brightness],Right" = "spawn brightnessctl set +10%"
-"submap[brightness],Left" = "spawn brightnessctl set 10%-"
-"submap[brightness],N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+"submap[screen],0" = "spawn brightnessctl set 100%"
+"submap[screen],kp_0" = "spawn brightnessctl set 100%"
+"submap[screen],Up" = "spawn brightnessctl set +5%"
+"submap[screen],Down" = "spawn brightnessctl set 5%-"
+"submap[screen],Right" = "spawn brightnessctl set +10%"
+"submap[screen],Left" = "spawn brightnessctl set 10%-"
+"submap[screen],N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+"submap[screen],Equal" = { action = "dpms-on", submap = "reset" }
+"submap[screen],KP_Add" = { action = "dpms-on", submap = "reset" }
+"submap[screen],Minus" = { action = "dpms-off", submap = "reset" }
+"submap[screen],KP_Subtract" = { action = "dpms-off", submap = "reset" }
 
-"submap[brightness],Escape" = "submap reset"
-"submap[brightness],Return" = "submap reset"
+"submap[screen],Escape" = "submap reset"
+"submap[screen],Return" = "submap reset"
