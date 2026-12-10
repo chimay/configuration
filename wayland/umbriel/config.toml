@@ -51,8 +51,8 @@ honor_restored_maximize = false
 
 [output.eDP-1]
 cyclic_workspaces = true
-# workspace_axis = "vertical"
-# workspace_axis = "horizontal"
+#workspace_axis = "vertical"
+workspace_axis = "horizontal"
 
 # ==============================================================================
 # Outputs
@@ -121,16 +121,16 @@ follows_mouse = "off"
 
 [[workspace]]
 name = "term"
-layout.mode = "master"
+layout.mode = "scrolling"
 
 [[workspace]]
 name = "view"
 layout.mode = "master"
-#layout.mode = "scrolling"
 
 [[workspace]]
 name = "edit"
 layout.mode = "master"
+layout.tabs.default_display = "tabbed"
 
 [[workspace]]
 name = "system"
@@ -139,7 +139,7 @@ layout.mode = "master"
 [[workspace]]
 name = "browser"
 layout.mode = "master"
-#layout.mode = "scrolling"
+layout.tabs.default_display = "tabbed"
 
 [[workspace]]
 name = "office"
@@ -174,7 +174,7 @@ height = 24
 gap = -1
 font = "sans 12"
 visible = true
-hide_when_single = false
+hide_when_single = true
 max_tabs = 6
 overflow = "scroll"
 
@@ -215,7 +215,7 @@ mode = "master"
 # mode = "scrolling"
 # mode = "dwindle"
 # mode = "stacking"
-extent_presets = [0.382, 0.5, 0.618]
+extent_presets = [0.3, 0.5, 0.7]
 gap = 12
 
 # master {{{2
@@ -229,7 +229,7 @@ new_becomes_master = false
 # scrolling {{{2
 
 [layout.scrolling]
-default_extent_fraction = 0.5
+default_extent_fraction = 0.7
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
 
@@ -490,6 +490,8 @@ enabled = true
 delay_ms = 500
 action = "overview-open"
 
+# animation {{{1
+
 # Window-rule opacity and blur fade on focus changes by default. Disable this
 # independently of border fades, or choose its own duration and curve.
 # [animation.windows_opacity]
@@ -597,10 +599,14 @@ action = "overview-open"
 "Mod+Ctrl+Left" = "window-modify-primary-extent -0.02"
 "Mod+Ctrl+Right" = "window-modify-primary-extent +0.02"
 
-#"Mod+Alt+R" = "window-cycle-primary-extent"
-
 "Mod+Ctrl+Up" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Down" = "window-modify-secondary-extent +0.02"
+
+"Mod+kp_subtract" = "window-modify-height-down -0.05"
+"Mod+kp_add" = "window-modify-height-down 0.05"
+
+"Mod+Alt+Up" = "window-cycle-primary-extent"
+"Mod+Alt+Down" = "window-cycle-primary-extent-back"
 
 # floating {{{4
 
