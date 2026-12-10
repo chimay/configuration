@@ -256,6 +256,7 @@ default_display = "normal"
 #default_display = "tabbed"
 new_tab_position = "after_active"
 wrap_focus = true
+scroll_switches_tabs = true
 middle_click_closes = false
 
 # rules {{{1
@@ -541,11 +542,13 @@ action = "overview-open"
 
 # help {{{2
 
-"Mod+H" = "cheatsheet-toggle"
+# -- comma is below "?"
+
+"Mod+comma" = "cheatsheet-toggle"
 
 # keyboard layout {{{2
 
-"Mod+K" = "keyboard-layout-next"
+#"Mod+K" = "keyboard-layout-next"
 
 # terminals {{{2
 
@@ -588,11 +591,16 @@ action = "overview-open"
 "Mod+Shift+Up"    = "window-move-up"
 "Mod+Shift+Down"  = "window-move-down"
 
-"Mod+Shift+Page_Up" = "column-move-left"
-"Mod+Shift+Page_Down" = "column-move-right"
+# "Mod+Shift+Page_Up" = "column-move-left"
+# "Mod+Shift+Page_Down" = "column-move-right"
 
 "Mod+End" = "spawn umbriel-swap-down-and-focus-up.sh"
 "Mod+Home" = "window-swap-up"
+
+"Mod+J" = "spawn umbriel-swap-down-and-focus-up.sh"
+"Mod+K" = "window-swap-up"
+"Mod+H" = "window-swap-left"
+"Mod+L" = "spawn umbriel-swap-right-and-focus-left.sh"
 
 # resizing {{{4
 
@@ -635,6 +643,12 @@ action = "overview-open"
 
 "Mod+Tab" = "column-focus-tab-next"
 "Mod+Backspace"  = "column-focus-tab-previous"
+
+"Mod+Ctrl+Page_Up"  = "column-focus-tab-previous"
+"Mod+Ctrl+Page_Down" = "column-focus-tab-next"
+
+"Mod+Shift+Page_Up" = "column-move-tab-previous"
+"Mod+Shift+Page_Down" = "column-move-tab-next"
 
 # workspaces {{{3
 
@@ -683,7 +697,6 @@ action = "overview-open"
 "Mod+D" = "spawn noctalia msg dock-toggle"
 "Mod+C" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
-"Mod+L" = "spawn noctalia msg nightlight-toggle"
 "Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
 "Mod+Shift+K" = "spawn noctalia msg session lock"
 "Mod+Q" = "spawn noctalia msg panel-toggle session"
@@ -767,6 +780,24 @@ action = "overview-open"
 
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
+
+# tab groups {{{3
+
+"Mod+G" = { action = "submap tabgroup", repeat = false }
+
+"submap[tabgroup],Tab" = { action = "column-focus-tab-next", submap = "reset" }
+"submap[tabgroup],Backspace" = { action = "column-focus-tab-previous", submap = "reset" }
+"submap[tabgroup],Shift+Tab" = { action = "column-toggle-tabbed", submap = "reset" }
+"submap[tabgroup],Left" = { action = "column-focus-tab-previous", submap = "reset" }
+"submap[tabgroup],Right" = { action = "column-focus-tab-next", submap = "reset" }
+"submap[tabgroup],Page_Up" = { action = "column-focus-tab-previous", submap = "reset" }
+"submap[tabgroup],Page_Down" = { action = "column-focus-tab-next", submap = "reset" }
+"submap[tabgroup],Home" = { action = "column-move-tab-previous", submap = "reset" }
+"submap[tabgroup],End" = { action = "column-move-tab-next", submap = "reset" }
+"submap[tabgroup],T" = { action = "column-toggle-tab-bar", submap = "reset" }
+
+"submap[tabgroup],Escape" = "submap reset"
+"submap[tabgroup],Return" = "submap reset"
 
 # wallpaper {{{3
 
