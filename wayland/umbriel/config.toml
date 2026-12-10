@@ -183,7 +183,7 @@ overflow = "scroll"
 # borders {{{2
 
 [colors.border]
-focused = "#7B3C11FF"
+focused = "#6B3C11FF"
 unfocused = "#5B3C11FF"
 outer = "#080706FF"
 
@@ -688,9 +688,9 @@ action = "overview-open"
 "Mod+Shift+K" = "spawn noctalia msg session lock"
 "Mod+Q" = "spawn noctalia msg panel-toggle session"
 
-"Mod+F12" = { action = "overview-toggle", repeat = false }
-"Mod+F11" = { action = "overview-toggle spread", repeat = false }
-"Mod+F10" = "spawn noctalia msg notification-clear-active"
+"Mod+F10" = { action = "overview-toggle spread", repeat = false }
+"Mod+F11" = { action = "overview-toggle", repeat = false }
+"Mod+F12" = "spawn noctalia msg notification-clear-active"
 
 #"Ctrl+F12" = "spawn noctalia msg window-switcher hold"
 
