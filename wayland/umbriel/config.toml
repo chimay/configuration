@@ -50,6 +50,17 @@ honor_restored_maximize = false
 # outputs {{{1
 
 [output.eDP-1]
+workspaces = [
+	"term",
+	"view",
+	"edit",
+	"system",
+	"browser",
+	"office",
+	"artisan",
+	"video",
+	"game",
+]
 cyclic_workspaces = true
 #workspace_axis = "vertical"
 workspace_axis = "horizontal"
@@ -131,6 +142,7 @@ warp_on_open = false
 
 [[workspace]]
 name = "term"
+home_output = "eDP-1"
 layout.mode = "scrolling"
 
 [[workspace]]
@@ -225,7 +237,7 @@ mode = "master"
 # mode = "scrolling"
 # mode = "dwindle"
 # mode = "stacking"
-extent_presets = [0.3, 0.5, 0.7, 1.0]
+extent_presets = [0.6, 0.7, 0.8, 1.0]
 gap = 12
 
 # master {{{2
@@ -333,12 +345,20 @@ match.app_id = "^libreoffice-startcenter$"
 default_workspace = "office"
 
 [[window_rule]]
+match.app_id = "^tradingview$"
+default_workspace = "office"
+
+[[window_rule]]
 match.app_id = "^org.frescobaldi.frescobaldi$"
 default_workspace = "artisan"
 
 [[window_rule]]
 match.app_id = "^Musescore4$"
 default_workspace = "artisan"
+
+[[window_rule]]
+match.app_id = "^mpv$"
+default_workspace = "video"
 
 [[window_rule]]
 match.app_id = "^vlc$"
@@ -594,9 +614,6 @@ action = "overview-open"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
 
-# "Mod+WheelUp" = "window-focus-left"
-# "Mod+WheelDown" = "window-focus-right"
-
 # "Mod+F1" = "window-focus-next"
 
 # moving {{{4
@@ -608,9 +625,6 @@ action = "overview-open"
 
 # "Mod+Shift+Page_Up" = "column-move-left"
 # "Mod+Shift+Page_Down" = "column-move-right"
-
-"Mod+End" = "spawn umbriel-swap-down-and-focus-up.sh"
-"Mod+Home" = "window-swap-up"
 
 "Mod+J" = "spawn umbriel-swap-down-and-focus-up.sh"
 "Mod+K" = "window-swap-up"
@@ -644,13 +658,14 @@ action = "overview-open"
 
 "Mod+M" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+M" = { action = "window-toggle-fullscreen", repeat = false }
+
 "Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+Alt+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 
 # zoom {{{4
 
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+WheelUp" = "zoom-in"
+"Mod+WheelDown" = "zoom-out"
 
 # tabs groups {{{3
 
@@ -658,6 +673,9 @@ action = "overview-open"
 
 "Mod+Tab" = "column-focus-tab-next"
 "Mod+Backspace"  = "column-focus-tab-previous"
+
+"Mod+Home" = { action = "column-move-tab-previous", submap = "reset" }
+"Mod+End" = { action = "column-move-tab-next", submap = "reset" }
 
 "Mod+Ctrl+Page_Up"  = "column-focus-tab-previous"
 "Mod+Ctrl+Page_Down" = "column-focus-tab-next"
@@ -692,6 +710,9 @@ action = "overview-open"
 
 "Mod+minus" = "workspace-focus-last"
 
+"Mod+Ctrl+Home" = "workspace-swap-active-output-previous"
+"Mod+Ctrl+End" = "workspace-swap-active-output-next"
+
 # scratchpad {{{3
 
 "Shift+F12" = "scratchpad-toggle"
@@ -715,6 +736,9 @@ action = "overview-open"
 "Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
 "Mod+Shift+K" = "spawn noctalia msg session lock"
 "Mod+Q" = "spawn noctalia msg panel-toggle session"
+
+"Mod+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle", repeat = false }
 
 "Mod+F10" = { action = "overview-toggle spread", repeat = false }
 "Mod+F11" = { action = "overview-toggle", repeat = false }
@@ -754,6 +778,8 @@ action = "overview-open"
 "Mod+Ctrl+L" = "spawn ram-cache.sh ladybird"
 "Mod+Ctrl+W" = "spawn ram-cache.sh waterfox"
 "Mod+Ctrl+B" = "spawn ram-cache.sh floorp"
+
+"Mod+Ctrl+T" = "spawn tradingview"
 
 "Mod+Ctrl+Y" = "spawn run-freetube.sh"
 

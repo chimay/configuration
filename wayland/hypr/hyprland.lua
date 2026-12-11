@@ -1158,8 +1158,8 @@ hl.bind(hyper .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(super .. " + next", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(super .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(super  .. " + minus", hl.dsp.focus({ last = true }))
-hl.bind(super .. " + asciicircum", hl.dsp.focus({ workspace = "previous" }))
+hl.bind(super  .. " + asciicircum", hl.dsp.focus({ last = true }))
+hl.bind(super .. " + minus", hl.dsp.focus({ workspace = "previous" }))
 
 -- scratchpad {{{3
 
