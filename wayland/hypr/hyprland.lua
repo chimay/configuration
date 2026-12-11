@@ -879,7 +879,7 @@ hl.bind(super .. " + mu", hl.dsp.exec_cmd("rofi-windows.zsh"))
 
 -- Move focus with mainMod + arrow keys
 
-hl.bind(super .. " + next",  function ()
+hl.bind(super .. " + end",  function ()
 	local ws = hl.get_active_workspace()
 	if not ws then return end
 	if ws.tiled_layout == "master" then
@@ -894,7 +894,35 @@ hl.bind(super .. " + next",  function ()
 	end
 end)
 
-hl.bind(super .. " + prior",  function ()
+hl.bind(super .. " + home",  function ()
+	local ws = hl.get_active_workspace()
+	if not ws then return end
+	if ws.tiled_layout == "master" then
+		hl.dispatch(hl.dsp.window.move({ direction = "up"}))
+	elseif ws.tiled_layout == "scrolling" then
+		hl.dispatch(hl.dsp.window.move({ direction = "left"}))
+		hl.dispatch(hl.dsp.window.move({ direction = "left"}))
+	elseif ws.tiled_layout == "monocle" then
+		hl.dispatch(hl.dsp.layout("cycleprev"))
+	end
+end)
+
+hl.bind(super .. " + j",  function ()
+	local ws = hl.get_active_workspace()
+	if not ws then return end
+	if ws.tiled_layout == "master" then
+		hl.dispatch(hl.dsp.layout("cycleprev"))
+		hl.dispatch(hl.dsp.window.move({ direction = "up"}))
+	elseif ws.tiled_layout == "scrolling" then
+		hl.dispatch(hl.dsp.focus({ direction = "right" }))
+		hl.dispatch(hl.dsp.window.move({ direction = "left"}))
+		hl.dispatch(hl.dsp.window.move({ direction = "left"}))
+	elseif ws.tiled_layout == "monocle" then
+		hl.dispatch(hl.dsp.layout("cyclenext"))
+	end
+end)
+
+hl.bind(super .. " + k",  function ()
 	local ws = hl.get_active_workspace()
 	if not ws then return end
 	if ws.tiled_layout == "master" then
@@ -1127,10 +1155,11 @@ hl.bind(hyper .. " + left",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(hyper .. " + next", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(hyper .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(super  .. " + Tab", hl.dsp.focus({ last = true }))
-hl.bind(super .. " + backspace", hl.dsp.focus({ workspace = "previous" }))
+hl.bind(super .. " + next", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(super .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(hyper .. " + asciicircum", hl.dsp.focus({ workspace = "previous" }))
+hl.bind(super  .. " + minus", hl.dsp.focus({ last = true }))
+hl.bind(super .. " + asciicircum", hl.dsp.focus({ workspace = "previous" }))
 
 -- scratchpad {{{3
 

@@ -106,7 +106,7 @@ let g:miniSnip_extends = {
 
 let NERDCreateDefaultMappings = 0
 
-map <d-c> <plug>NERDCommenterToggle
+map <m-c> <plug>NERDCommenterToggle
 
 "  TComment (tomtom/tcomment_vim) {{{2
 
@@ -521,8 +521,8 @@ nnoremap <m-space>          :<c-u>Wheel<space>
 
 nnoremap <m-ins>           <plug>(wheel-prompt-add-file)
 
-nmap <d-r>                <plug>(wheel-prompt-read-session)
-nmap <d-w>                <plug>(wheel-prompt-write-session)
+nmap <m-r>                <plug>(wheel-prompt-read-session)
+nmap <m-w>                <plug>(wheel-prompt-write-session)
 
 nnoremap <silent> <c-l>   <cmd>call library#smart_ctrl_l()<cr><plug>(wheel-spiral-cursor)
 inoremap <silent> <c-l>   <esc><cmd>nohlsearch<cr><plug>(wheel-spiral-cursor)a
@@ -555,7 +555,7 @@ nmap <m-end>               <plug>(wheel-prompt-circle)
 " altgr-x
 nmap <silent> »          <cmd>call wheel#vortex#helix('tab')<cr>
 
-nmap <silent> <d-h>      <cmd>call wheel#waterclock#history('tab')<cr>
+nmap <silent> <m-h>      <cmd>call wheel#waterclock#history('tab')<cr>
 " altgr-h
 nmap <silent> ħ           <plug>(wheel-prompt-history)
 

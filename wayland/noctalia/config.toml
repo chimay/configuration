@@ -223,9 +223,14 @@ save_history = false
 # appearence {{{1
 
 [theme]
-#mode = "light"
-builtin = "Gruvbox"
-mode = "dark"
+
+# builtin = "Gruvbox"
+# mode = "dark"
+
+shell_mode = "dark"
+source = "custom"
+custom_palette = "golden-night"
+pure_black_dark = false
 
 [wallpaper]
 enabled = false
@@ -342,12 +347,12 @@ pinned = [
 	"dev.noctalia.luciole",
 	#"org.kde.dolphin",
 	#"thunar",
-	"pcmanfm",
+	#"pcmanfm",
 	"org.kde.gwenview",
 	#"org.qutebrowser.qutebrowser",
-	"firefox",
-	#"floorp",
-	"ladybird",
+	#"firefox",
+	"floorp",
+	#"ladybird",
 	"freetube",
 	"vlc",
 ]

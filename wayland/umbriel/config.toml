@@ -117,6 +117,16 @@ follows_mouse = "off"
 #follows_mouse = "sloppy"
 #follows_mouse = "always"
 
+# cursor {{{2
+
+[input.cursor]
+theme = ""
+size = 24
+hide_when_typing = true
+hide_timeout_ms = 3000
+follows_focus = false
+warp_on_open = false
+
 # workspaces {{{1
 
 [[workspace]]
@@ -187,17 +197,17 @@ focused = "#6B3C11FF"
 unfocused = "#5B3C11FF"
 outer = "#080706FF"
 
-# tab groups {{{2
+# tab bar {{{2
 
 [colors.tab_bar]
-background = "#17110AFF"
-text = "#9B6B2FFF"
+background = "#b57614FF"
+text = "#000000FF"
 
-active = "#5B3C11FF"
-active_text = "#D6C5A5FF"
+active = "#98971aFF"
+active_text = "#000000FF"
 
-active_unfocused = "#5B3C1177"
-active_unfocused_text = "#D6C5A577"
+active_unfocused = "#FFFFFF77"
+active_unfocused_text = "#872e3077"
 
 urgent = "#B04A18FF"
 urgent_text = "#080706FF"
@@ -215,7 +225,7 @@ mode = "master"
 # mode = "scrolling"
 # mode = "dwindle"
 # mode = "stacking"
-extent_presets = [0.3, 0.5, 0.7]
+extent_presets = [0.3, 0.5, 0.7, 1.0]
 gap = 12
 
 # master {{{2
@@ -369,6 +379,16 @@ default_floating = true
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
+match.app_id = "com.github.hluk.copyq"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.app_id = "blueman-manager"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
 match.title = "wiremix"
 default_floating = true
 default_floating_size_px = { width = 1200, height = 600 }
@@ -385,11 +405,6 @@ default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "rmpc"
-default_floating = true
-default_floating_size_px = { width = 1200, height = 600 }
-
-[[window_rule]]
-match.app_id = "com.github.hluk.copyq"
 default_floating = true
 default_floating_size_px = { width = 1200, height = 600 }
 
@@ -572,7 +587,7 @@ action = "overview-open"
 
 # focus {{{4
 
-"Mod+minus" = "window-focus-last"
+"Mod+asciicircum" = "window-focus-last"
 
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
@@ -604,17 +619,17 @@ action = "overview-open"
 
 # resizing {{{4
 
-"Mod+Ctrl+Left" = "window-modify-primary-extent -0.02"
-"Mod+Ctrl+Right" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Up" = "window-modify-primary-extent -0.02"
+"Mod+Ctrl+Down" = "window-modify-primary-extent +0.02"
 
-"Mod+Ctrl+Up" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Down" = "window-modify-secondary-extent +0.02"
+"Mod+Ctrl+Left" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Right" = "window-modify-secondary-extent +0.02"
 
-"Mod+kp_subtract" = "window-modify-height-down -0.05"
-"Mod+kp_add" = "window-modify-height-down 0.05"
+"Mod+KP_Subtract" = "window-modify-height-down -0.05"
+"Mod+KP_Add" = "window-modify-height-down 0.05"
 
-"Mod+Alt+Up" = "window-cycle-primary-extent"
-"Mod+Alt+Down" = "window-cycle-primary-extent-back"
+"Mod+Alt+Down" = "window-cycle-primary-extent"
+"Mod+Alt+Up" = "window-cycle-primary-extent-back"
 
 # floating {{{4
 
@@ -675,7 +690,7 @@ action = "overview-open"
 "Mod+Page_Up" = "workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 
-"Mod+asciicircum" = "workspace-focus-last"
+"Mod+minus" = "workspace-focus-last"
 
 # scratchpad {{{3
 
@@ -730,11 +745,15 @@ action = "overview-open"
 "Mod+Ctrl+F" = "spawn luciole"
 "Mod+Ctrl+section" = "spawn run-vifm.zsh"
 "Mod+Shift+F" = "spawn kitty --single-instance spf ~/racine"
+
 "Mod+Ctrl+I" = "spawn gwenview"
+
 "Mod+Ctrl+N" = "spawn run-neovim.sh"
+
 "Mod+Ctrl+Q" = "spawn ram-cache.sh qutebrowser"
 "Mod+Ctrl+L" = "spawn ram-cache.sh ladybird"
 "Mod+Ctrl+W" = "spawn ram-cache.sh waterfox"
+"Mod+Ctrl+B" = "spawn ram-cache.sh floorp"
 
 "Mod+Ctrl+Y" = "spawn run-freetube.sh"
 
