@@ -422,7 +422,8 @@ layout.tabs.default_display = "tabbed"
 
 [[workspace]]
 name = "system"
-layout.mode = "master"
+#layout.mode = "master"
+layout.mode = "dwindle"
 
 [[workspace]]
 name = "browser"
@@ -530,6 +531,8 @@ action = "overview-open"
 "Mod+K" = "window-swap-up"
 "Mod+H" = "window-swap-left"
 "Mod+L" = "spawn umbriel-swap-right-and-focus-left.sh"
+
+"Mod+Insert"  = "window-consume-from-left"
 
 # resizing {{{4
 
@@ -663,6 +666,8 @@ action = "overview-open"
 "Mod+agrave" = "spawn copyq toggle"
 
 # applications {{{2
+
+"Mod+Ctrl+A" = "spawn umbriel-run-favorites.zsh"
 
 "Mod+Ctrl+Equal" = "spawn kitty --single-instance --title calc calc"
 
@@ -818,8 +823,8 @@ style = "titles"
 #style = "indicator"
 height = 24
 gap = -1
-#font = "sans bold 12"
-font = "sans 12"
+font = "sans bold 12"
+#font = "sans 12"
 visible = true
 hide_when_single = true
 max_tabs = 6
@@ -846,14 +851,25 @@ outer = "#080706FF"
 # tab bar {{{2
 
 [colors.tab_bar]
-background = "#ccaa55FF"
-text = "#000000FF"
 
-active = "#c57614FF"
+# ---- like noctalia bar
+
 active_text = "#000000FF"
-
-active_unfocused = "#FFFFFF77"
+active = "#b57614FF"
+text = "#000000FF"
+background = "#aa7755FF"
 active_unfocused_text = "#872e3077"
-
+active_unfocused = "#FFFFFF77"
 urgent = "#B04A18FF"
 urgent_text = "#080706FF"
+
+# ---- like neovim tab bar
+
+# active_text = "#5b3c11FF"
+# active = "#000000FF"
+# text = "#000000FF"
+# background = "#5b3c11FF"
+# active_unfocused_text = "#872e3077"
+# active_unfocused = "#FFFFFF77"
+# urgent = "#B04A18FF"
+# urgent_text = "#080706FF"
