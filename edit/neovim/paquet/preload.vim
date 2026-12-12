@@ -678,7 +678,7 @@ if ! exists("g:organ_loaded")
 	let g:organ_config.everywhere = 1
 	let g:organ_config.speedkeys = 1
 	let g:organ_config.previous = '<m-p>'
-	let g:organ_config.prefix = '<m-o>'
+	let g:organ_config.prefix = '<m-§>'
 	let g:organ_config.prefixless = 1
 	let g:organ_config.prefixless_plugs.normal = [
 		\ 'organ-info',

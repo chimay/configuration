@@ -24,7 +24,7 @@ alias rr='builtin r'
 
 # self {{{1
 
-
+alias ez='exec zsh -l'
 
 # sudo {{{1
 
@@ -185,8 +185,8 @@ else
 	alias ll='command ls -lh --color=auto'
 	alias lla='command ls -lha --color=auto'
 	alias la='command ls -a --color=auto'
-	alias ez='eza --icons'
-	alias eza='eza --icons -a'
+	alias ezi='eza --icons'
+	alias ezaa='eza --icons -a'
 	alias ezl='eza --icons -lh'
 	alias ezla='eza --icons -lha'
 	alias ezt='eza --icons -T'
@@ -538,7 +538,9 @@ alias we=wego
 
 alias hc=herbstclient
 alias hl=hyprctl
-alias um=umbriel
+
+alias u=umbriel
+alias um='umbriel msg'
 
 # applications {{{1
 

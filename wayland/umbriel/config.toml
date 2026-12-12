@@ -47,40 +47,7 @@ honor_restored_maximize = false
 # lid_close = "umbriel msg output-disable eDP-1"
 # lid_open = "umbriel msg output-enable eDP-1"
 
-# outputs {{{1
-
-[output.eDP-1]
-workspaces = [
-	"term",
-	"view",
-	"edit",
-	"system",
-	"browser",
-	"office",
-	"artisan",
-	"video",
-	"game",
-]
-cyclic_workspaces = true
-#workspace_axis = "vertical"
-workspace_axis = "horizontal"
-
-# ==============================================================================
-# Outputs
-# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
-# https://docs.noctalia.dev/umbriel/outputs/
-
-# [output.DP-1]
-# mode = "2560x1440@144"
-# position = [0, 0]
-# scale = 1.25
-# vrr = "fullscreen"
-# hdr = "auto"
-# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
-# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
-
-# input {{{1
+# inputs {{{1
 
 [input]
 middle_click_paste = false
@@ -138,98 +105,34 @@ hide_timeout_ms = 3000
 follows_focus = false
 warp_on_open = false
 
-# workspaces {{{1
+# outputs {{{1
 
-[[workspace]]
-name = "term"
-home_output = "eDP-1"
-layout.mode = "scrolling"
+[output.eDP-1]
+workspaces = [
+	"term",
+	"view",
+	"edit",
+	"system",
+	"browser",
+	"office",
+	"artisan",
+	"video",
+	"game",
+]
+cyclic_workspaces = true
+#workspace_axis = "vertical"
+workspace_axis = "horizontal"
 
-[[workspace]]
-name = "view"
-layout.mode = "master"
+# [output.DP-1]
+# mode = "2560x1440@144"
+# position = [0, 0]
+# scale = 1.25
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
-[[workspace]]
-name = "edit"
-layout.mode = "master"
-layout.tabs.default_display = "tabbed"
-
-[[workspace]]
-name = "system"
-layout.mode = "master"
-
-[[workspace]]
-name = "browser"
-layout.mode = "master"
-layout.tabs.default_display = "tabbed"
-
-[[workspace]]
-name = "office"
-layout.mode = "master"
-
-[[workspace]]
-name = "artisan"
-layout.mode = "master"
-
-[[workspace]]
-name = "video"
-layout.mode = "master"
-
-[[workspace]]
-name = "game"
-layout.mode = "master"
-
-# appearance {{{1
-
-# generic {{{2
-
-[appearance]
-border_width = 2
-outer_border_width = 0
-
-# tab bar {{{2
-
-[appearance.tab_bar]
-style = "titles"
-#style = "indicator"
-height = 24
-gap = -1
-font = "sans 12"
-visible = true
-hide_when_single = true
-max_tabs = 6
-overflow = "scroll"
-
-# colors {{{1
-
-# borders {{{2
-
-[colors.border]
-focused = "#6B3C11FF"
-unfocused = "#5B3C11FF"
-outer = "#080706FF"
-
-# tab bar {{{2
-
-[colors.tab_bar]
-background = "#b57614FF"
-text = "#000000FF"
-
-active = "#98971aFF"
-active_text = "#000000FF"
-
-active_unfocused = "#FFFFFF77"
-active_unfocused_text = "#872e3077"
-
-urgent = "#B04A18FF"
-urgent_text = "#080706FF"
-
-# opacity {{{2
-
-[animation.windows_opacity]
-enabled = true
-duration_ms = 300
-curve = "easeinoutcubic"
 # layout {{{1
 
 [layout]
@@ -496,9 +399,51 @@ blur_popups = true
 # Panels, the dock, notifications and OSDs open over windows, so they blur the
 # live content behind them. The bar and desktop widgets sit on the wallpaper and
 # keep the cached wallpaper blur.
+
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
+
+# workspaces {{{1
+
+[[workspace]]
+name = "term"
+home_output = "eDP-1"
+layout.mode = "scrolling"
+
+[[workspace]]
+name = "view"
+layout.mode = "master"
+
+[[workspace]]
+name = "edit"
+layout.mode = "master"
+layout.tabs.default_display = "tabbed"
+
+[[workspace]]
+name = "system"
+layout.mode = "master"
+
+[[workspace]]
+name = "browser"
+layout.mode = "master"
+layout.tabs.default_display = "tabbed"
+
+[[workspace]]
+name = "office"
+layout.mode = "master"
+
+[[workspace]]
+name = "artisan"
+layout.mode = "master"
+
+[[workspace]]
+name = "video"
+layout.mode = "master"
+
+[[workspace]]
+name = "game"
+layout.mode = "master"
 
 # overview {{{1
 
@@ -525,51 +470,6 @@ shortcut_keys = "1234567890"
 enabled = true
 delay_ms = 500
 action = "overview-open"
-
-# animation {{{1
-
-# Window-rule opacity and blur fade on focus changes by default. Disable this
-# independently of border fades, or choose its own duration and curve.
-# [animation.windows_opacity]
-# enabled = true
-# curve = "spring:1,900"
-# duration_ms = 250 # For non-spring curves; a spring sets its own length.
-
-# A minimizing floating window fades out while it shrinks toward the bottom
-# center of its output; a restore plays the same timeline back.
-# [animation.windows_minimize]
-# enabled = true
-# curve = "spring:1,1200"
-# scale = 0.5 # 1.0 fades without shrinking.
-
-# Optional live workspace reveal (see docs/user/animation.md).
-# Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
-# [animation.workspaces]
-# style = "reveal"          # Default: "slide"
-# effect = "workspace_wipe"
-# duration_ms = 300
-# curve = "easeout"
-
-# Shade over a window while a modal dialog is attached to it.
-# [animation.dialogs]
-# dim = 0.3
-
-# Darken unfocused windows. For translucent unfocused windows, use a window rule
-# with match.is_focused = false and opacity instead.
-# [animation.dim_unfocused]
-# dim = 0.2
-
-# Darken the output below a launcher while it is visible:
-# [[layer_rule]]
-# match.namespace = "^vicinae$"
-# dim_behind = 0.5
-# Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
-
-# Keep notifications visible locally but absent from screenshots and recordings.
-# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
-# [[layer_rule]]
-# match.namespace = "^noctalia-notification$"
-# block_capture = true
 
 # keybinds {{{1
 
@@ -826,7 +726,7 @@ action = "overview-open"
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
 
-# tab groups {{{3
+# tabs groups {{{3
 
 "Mod+G" = { action = "submap tabgroup", repeat = false }
 
@@ -902,3 +802,58 @@ action = "overview-open"
 
 "submap[screen],Escape" = "submap reset"
 "submap[screen],Return" = "submap reset"
+
+# appearance {{{1
+
+# generic {{{2
+
+[appearance]
+border_width = 2
+outer_border_width = 0
+
+# tab bar {{{2
+
+[appearance.tab_bar]
+style = "titles"
+#style = "indicator"
+height = 24
+gap = -1
+#font = "sans bold 12"
+font = "sans 12"
+visible = true
+hide_when_single = true
+max_tabs = 6
+overflow = "scroll"
+
+# animation {{{1
+
+# opacity {{{2
+
+[animation.windows_opacity]
+enabled = false
+duration_ms = 300
+curve = "easeinoutcubic"
+
+# colors {{{1
+
+# borders {{{2
+
+[colors.border]
+focused = "#6B3C11FF"
+unfocused = "#5B3C11FF"
+outer = "#080706FF"
+
+# tab bar {{{2
+
+[colors.tab_bar]
+background = "#ccaa55FF"
+text = "#000000FF"
+
+active = "#c57614FF"
+active_text = "#000000FF"
+
+active_unfocused = "#FFFFFF77"
+active_unfocused_text = "#872e3077"
+
+urgent = "#B04A18FF"
+urgent_text = "#080706FF"
