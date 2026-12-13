@@ -19,7 +19,10 @@
 # https://docs.noctalia.dev/umbriel/configuration/#include
 
 [include]
-files = []
+files = [
+    #"/usr/share/umbriel/effects/border/pulse/effect.toml",
+    #"/usr/share/umbriel/effects/animation/reveal/effect.toml",
+]
 
 [include.optional]
 files = []
@@ -50,7 +53,11 @@ honor_restored_maximize = false
 # inputs {{{1
 
 [input]
+# -- mod + mouse drag
+client_window_drag = true
+tiled_edge_resize = true
 middle_click_paste = false
+mod_right_double_click = "none"
 
 # keyboard {{{2
 
@@ -151,12 +158,19 @@ default_width_fraction = 0.618
 new_on_top = true
 new_becomes_master = false
 
+# dwindle {{{2
+
+[layout.dwindle]
+preserve_split = false
+new_toward_cursor = false
+
 # scrolling {{{2
 
 [layout.scrolling]
 default_extent_fraction = 0.7
-# Center the window picked in the overview, as column-center would.
-# center_on_overview_select = true
+center_focused = "never"
+center_on_overview_select = false
+center_underfull_strip = true
 
 # stacking {{{2
 
@@ -170,12 +184,6 @@ default_extent_fraction = 0.7
 
 # tabs {{{2
 
-# A tab group shows one window at a time below a bar of titles, and stacks and
-# resizes like any row of its column. Mod+W tabs the focused window with the
-# windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
-# window into one. Click, scroll, or drag a title to switch, reorder, or pull it
-# out.
-
 [layout.tabs]
 default_display = "normal"
 #default_display = "tabbed"
@@ -184,14 +192,64 @@ wrap_focus = true
 scroll_switches_tabs = true
 middle_click_closes = false
 
+# workspaces {{{1
+
+[[workspace]]
+name = "term"
+home_output = "eDP-1"
+layout.mode = "scrolling"
+
+[[workspace]]
+name = "view"
+layout.mode = "master"
+
+[[workspace]]
+name = "edit"
+layout.mode = "master"
+#layout.master.new_becomes_master = true
+layout.tabs.default_display = "tabbed"
+
+[[workspace]]
+name = "system"
+#layout.mode = "master"
+layout.mode = "dwindle"
+
+[[workspace]]
+name = "browser"
+layout.mode = "master"
+layout.tabs.default_display = "tabbed"
+
+[[workspace]]
+name = "office"
+layout.mode = "master"
+
+[[workspace]]
+name = "artisan"
+layout.mode = "master"
+
+[[workspace]]
+name = "video"
+layout.mode = "master"
+
+[[workspace]]
+name = "game"
+layout.mode = "master"
+
 # rules {{{1
+
+# Rules combine in order, with later values overriding earlier ones.
 
 # windows {{{2
 
-# ==============================================================================
-# Window rules
-# Rules combine in order, with later values overriding earlier ones.
-# https://docs.noctalia.dev/umbriel/window-rules/
+# focus {{{3
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.7
+
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
 
 # workspaces {{{3
 
@@ -282,63 +340,105 @@ default_workspace = "game"
 # floating {{{3
 
 [[window_rule]]
-match.title = "floating-term"
-default_floating = true
-default_floating_size_px = { width = 1200, height = 600 }
+match.is_floating = true
+#title_bar = "on"
+title_bar = "off"
 
 [[window_rule]]
 match.title = "kitty-dropdown"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.app_id = "URxvt"
+default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
+default_floating_size_px = { width = 1200, height = 600 }
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "XTerm"
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "footclient"
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "Alacritty"
+opacity = 0.7
 
 [[window_rule]]
 match.title = "calc"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "journal"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.app_id = "com.github.hluk.copyq"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.app_id = "blueman-manager"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "wiremix"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "pulsemixer"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.app_id = "pavucontrol-qt"
+default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
+default_floating_size_px = { width = 1200, height = 600 }
+
+[[window_rule]]
+match.app_id = "org.pipewire.Helvum"
+default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "ncmpcpp"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "rmpc"
 default_floating = true
+default_position = { x = 300, y = 70, anchor = "top_left" }
 default_floating_size_px = { width = 1200, height = 600 }
 
 [[window_rule]]
 match.title = "zshrun"
 default_floating = true
+default_position = { x = 500, y = 300, anchor = "top_left" }
 default_floating_size_px = { width = 700, height = 120 }
 
 [[window_rule]]
 match.title = "zshrunterm"
 default_floating = true
+default_position = { x = 500, y = 300, anchor = "top_left" }
 default_floating_size_px = { width = 700, height = 120 }
 
 [[window_rule]]
@@ -374,21 +474,11 @@ default_pinned = true
 match.is_maximized_to_edges = true
 title_bar = "off"
 
-# focus {{{3
-
-[[window_rule]]
-match.is_focused = false
-opacity = 0.7
-
-[[window_rule]]
-match.is_focused = true
-opacity = 1.0
-
 # layers {{{2
 
-# ==============================================================================
-# Layer rules
-# https://docs.noctalia.dev/umbriel/layer-rules/
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
@@ -396,55 +486,9 @@ blur = true
 blur_ignore_alpha = 0.4
 blur_popups = true
 
-# Panels, the dock, notifications and OSDs open over windows, so they blur the
-# live content behind them. The bar and desktop widgets sit on the wallpaper and
-# keep the cached wallpaper blur.
-
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
-
-# workspaces {{{1
-
-[[workspace]]
-name = "term"
-home_output = "eDP-1"
-layout.mode = "scrolling"
-
-[[workspace]]
-name = "view"
-layout.mode = "master"
-
-[[workspace]]
-name = "edit"
-layout.mode = "master"
-layout.tabs.default_display = "tabbed"
-
-[[workspace]]
-name = "system"
-#layout.mode = "master"
-layout.mode = "dwindle"
-
-[[workspace]]
-name = "browser"
-layout.mode = "master"
-layout.tabs.default_display = "tabbed"
-
-[[workspace]]
-name = "office"
-layout.mode = "master"
-
-[[workspace]]
-name = "artisan"
-layout.mode = "master"
-
-[[workspace]]
-name = "video"
-layout.mode = "master"
-
-[[workspace]]
-name = "game"
-layout.mode = "master"
 
 # overview {{{1
 
@@ -467,10 +511,27 @@ titles = true
 close_buttons = true
 shortcut_keys = "1234567890"
 
+# hot corners {{{1
+
 [hot_corners.top_left]
 enabled = true
 delay_ms = 500
+action = "overview-open spread"
+
+[hot_corners.top_right]
+enabled = true
+delay_ms = 500
 action = "overview-open"
+
+[hot_corners.bottom_left]
+enabled = true
+delay_ms = 500
+action = "spawn noctalia msg dock-toggle"
+
+[hot_corners.bottom_right]
+enabled = true
+delay_ms = 500
+action = "spawn noctalia msg bar-toggle"
 
 # keybinds {{{1
 
@@ -551,16 +612,19 @@ action = "overview-open"
 # floating {{{4
 
 "Mod+F" = { action = "window-toggle-floating", repeat = false }
-"Mod+Alt+F" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Shift+F" = { action = "window-focus-switch-floating", repeat = false }
+
+"Mod+less" = { action = "window-minimize", repeat = false }
+"Mod+Shift+less" = { action = "window-restore-minimized", repeat = false }
 
 # pinned {{{4
 
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+P" = { action = "window-toggle-pinned", repeat = false }
 
 # maximize {{{4
 
-"Mod+M" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Shift+M" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+M" = { action = "window-toggle-maximize", repeat = false }
 
 "Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+Alt+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
@@ -673,7 +737,7 @@ action = "overview-open"
 
 "Mod+Ctrl+F" = "spawn luciole"
 "Mod+Ctrl+section" = "spawn run-vifm.zsh"
-"Mod+Shift+F" = "spawn kitty --single-instance spf ~/racine"
+"Mod+Alt+F" = "spawn kitty --single-instance spf ~/racine"
 
 "Mod+Ctrl+I" = "spawn gwenview"
 
@@ -769,7 +833,6 @@ action = "overview-open"
 "submap[multimedia],Shift+M" = { action = "spawn kitty --single-instance --title pulsemixer pipemixer", submap = "reset" }
 "submap[multimedia],W" = { action = "spawn kitty --single-instance --title wiremix wiremix", submap = "reset" }
 "submap[multimedia],V" = { action = "spawn pavucontrol-qt", submap = "reset" }
-"submap[multimedia],Y" = { action = "spawn hyprpwcenter", submap = "reset" }
 "submap[multimedia],H" = { action = "spawn helvum", submap = "reset" }
 "submap[multimedia],T" = { action = "spawn kitty --single-instance --title ncmpcpp ncmpcpp", submap = "reset" }
 "submap[multimedia],R" = { action = "spawn kitty --single-instance --title rmpc rmpc", submap = "reset" }
@@ -816,6 +879,13 @@ action = "overview-open"
 border_width = 2
 outer_border_width = 0
 
+# title bar {{{2
+
+[appearance.title_bar]
+# -- for floating windows
+#mode = "on"
+mode = "off"
+
 # tab bar {{{2
 
 [appearance.tab_bar]
@@ -838,6 +908,14 @@ overflow = "scroll"
 enabled = false
 duration_ms = 300
 curve = "easeinoutcubic"
+
+[animation.windows_in]
+#effect = "reveal"
+
+# effects {{{2
+
+[effects]
+#border = "pulse"
 
 # colors {{{1
 
