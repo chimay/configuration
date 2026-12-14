@@ -685,7 +685,7 @@ action = "spawn noctalia msg bar-toggle"
 
 # noctalia {{{2
 
-# ---- see also <url:#tn="submap noctalia">
+# ---- see also <url:#tn="submap center">
 
 "Mod+B" = "spawn noctalia msg bar-toggle"
 "Mod+D" = "spawn noctalia msg dock-toggle"
@@ -766,15 +766,15 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+Ctrl+R" = { action = "submap resize", repeat = false }
 
-"submap[resize],Left" = "window-modify-primary-extent -0.02"
-"submap[resize],Right" = "window-modify-primary-extent +0.02"
-"submap[resize],Up" = "window-modify-secondary-extent -0.02"
-"submap[resize],Down" = "window-modify-secondary-extent +0.02"
+"submap[resize],Up" = "window-modify-primary-extent -0.02"
+"submap[resize],Down" = "window-modify-primary-extent +0.02"
+"submap[resize],Left" = "window-modify-secondary-extent -0.02"
+"submap[resize],Right" = "window-modify-secondary-extent +0.02"
 
 "submap[resize],H" = "window-modify-primary-extent -0.02"
-"submap[resize],L" = "window-modify-primary-extent +0.02"
-"submap[resize],K" = "window-modify-secondary-extent -0.02"
 "submap[resize],J" = "window-modify-secondary-extent +0.02"
+"submap[resize],K" = "window-modify-secondary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
 
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
@@ -797,30 +797,36 @@ action = "spawn noctalia msg bar-toggle"
 "submap[tabgroup],Escape" = "submap reset"
 "submap[tabgroup],Return" = "submap reset"
 
-# noctalia {{{3
+# control {{{3
 
-"Mod" = { action = "submap noctalia", repeat = false }
+"Mod" = { action = "submap control", repeat = false }
 
-"submap[noctalia],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
-"submap[noctalia],M" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
-"submap[noctalia],colon" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
-"submap[noctalia],R" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
-"submap[noctalia],S" = { action = "spawn noctalia msg settings-toggle", submap = "reset" }
-"submap[noctalia],B" = { action = "spawn noctalia msg bar-toggle", submap = "reset" }
-"submap[noctalia],D" = { action = "spawn noctalia msg dock-toggle", submap = "reset" }
-"submap[noctalia],C" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset" }
-"submap[noctalia],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset" }
-"submap[noctalia],Space" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset" }
+"submap[control],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
+"submap[control],M" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
+"submap[control],colon" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+"submap[control],R" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+"submap[control],S" = { action = "spawn noctalia msg settings-toggle", submap = "reset" }
+"submap[control],B" = { action = "spawn noctalia msg bar-toggle", submap = "reset" }
+"submap[control],D" = { action = "spawn noctalia msg dock-toggle", submap = "reset" }
+"submap[control],C" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset" }
+"submap[control],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset" }
+"submap[control],Space" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset" }
 
-"submap[noctalia],Shift+D" = { action = "spawn noctalia msg notification-dnd-toggle", submap = "reset" }
-"submap[noctalia],Shift+C" = { action = "spawn noctalia msg caffeine-toggle", submap = "reset" }
-"submap[noctalia],Shift+N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+"submap[control],Shift+D" = { action = "spawn noctalia msg notification-dnd-toggle", submap = "reset" }
+"submap[control],Shift+C" = { action = "spawn noctalia msg caffeine-toggle", submap = "reset" }
+"submap[control],Shift+N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
 
-"submap[noctalia],L" = { action = "spawn noctalia msg session lock", submap = "reset" }
-"submap[noctalia],Q" = { action = "spawn noctalia msg panel-toggle session", submap = "reset" }
+"submap[control],L" = { action = "spawn noctalia msg session lock", submap = "reset" }
+"submap[control],Q" = { action = "spawn noctalia msg panel-toggle session", submap = "reset" }
 
-"submap[noctalia],Escape" = "submap reset"
-"submap[noctalia],Return" = "submap reset"
+"submap[control],O" = { action = "overview-toggle spread", submap = "reset" }
+"submap[control],Shift+O" = { action = "overview-toggle", submap = "reset" }
+
+"submap[control],Tab" = { action = "overview-toggle spread", submap = "reset" }
+"submap[control],Backspace" = { action = "overview-toggle", submap = "reset" }
+
+"submap[control],Escape" = "submap reset"
+"submap[control],Return" = "submap reset"
 
 # wallpaper {{{3
 
