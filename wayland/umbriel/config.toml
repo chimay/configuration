@@ -15,9 +15,6 @@
 # ==============================================================================
 # Includes
 
-# Optional split configuration
-# https://docs.noctalia.dev/umbriel/configuration/#include
-
 [include]
 files = [
     #"/usr/share/umbriel/effects/border/pulse/effect.toml",
@@ -85,13 +82,6 @@ sensitivity = 0.0
 tap = true
 natural_scroll = false
 left_handed = false
-
-# Touchpad swipes per finger count and direction: "workspaces", "overview",
-# "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
-
-# [input.touchpad.gestures.four_finger]
-# up = "overview"
-# down = "overview_spread"
 
 # focus {{{2
 
@@ -812,13 +802,20 @@ action = "spawn noctalia msg bar-toggle"
 "Mod" = { action = "submap noctalia", repeat = false }
 
 "submap[noctalia],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
+"submap[noctalia],M" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
 "submap[noctalia],colon" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+"submap[noctalia],R" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
 "submap[noctalia],S" = { action = "spawn noctalia msg settings-toggle", submap = "reset" }
 "submap[noctalia],B" = { action = "spawn noctalia msg bar-toggle", submap = "reset" }
 "submap[noctalia],D" = { action = "spawn noctalia msg dock-toggle", submap = "reset" }
 "submap[noctalia],C" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset" }
 "submap[noctalia],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset" }
+"submap[noctalia],Space" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset" }
+
 "submap[noctalia],Shift+D" = { action = "spawn noctalia msg notification-dnd-toggle", submap = "reset" }
+"submap[noctalia],Shift+C" = { action = "spawn noctalia msg caffeine-toggle", submap = "reset" }
+"submap[noctalia],Shift+N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+
 "submap[noctalia],L" = { action = "spawn noctalia msg session lock", submap = "reset" }
 "submap[noctalia],Q" = { action = "spawn noctalia msg panel-toggle session", submap = "reset" }
 
@@ -880,7 +877,6 @@ action = "spawn noctalia msg bar-toggle"
 "submap[screen],Minus" = { action = "dpms-off", submap = "reset" }
 "submap[screen],KP_Subtract" = { action = "dpms-off", submap = "reset" }
 "submap[screen],S" = { action = "spawn screenshot.sh", submap = "reset" }
-"submap[screen],C" = { action = "spawn noctalia msg caffeine-toggle", submap = "reset" }
 
 "submap[screen],Escape" = "submap reset"
 "submap[screen],Return" = "submap reset"
