@@ -174,11 +174,13 @@ center_underfull_strip = true
 
 # stacking {{{2
 
-[layout.stacking]
-# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+# [layout.stacking]
+# drop_zones = false
+
 # What each drop zone does with a window dropped on it: "region" puts it in the zone's
 # half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
 # The keys are the region names window-set-region uses.
+
 # [layout.stacking.drop_zone_actions]
 # top = "maximize"
 
@@ -492,14 +494,6 @@ blur_optimized = false
 
 # overview {{{1
 
-# ==============================================================================
-# Overview
-# Built-in overview and animation values are used. The top-left hot corner opens
-# the overview after a short delay.
-# Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
-# Spread: https://docs.noctalia.dev/umbriel/spread-overview/
-# Animation: https://docs.noctalia.dev/umbriel/animation/
-
 [overview]
 zoom = 0.5
 scroll_factor_horizontal = 1.0
@@ -555,8 +549,10 @@ action = "spawn noctalia msg bar-toggle"
 # launchers {{{2
 
 "Mod+colon" = "spawn zshrun.sh"
-"Mod+semicolon" = "spawn zshrunterm.sh"
-"Mod+equal" = "spawn rofi-run.zsh"
+"Mod+equal" = "spawn zshrunterm.sh"
+
+"Mod+ugrave" = "spawn rofi-run.zsh"
+"Mod+mu" = "spawn rofi-windows.zsh"
 
 # umbriel {{{2
 
@@ -623,8 +619,8 @@ action = "spawn noctalia msg bar-toggle"
 
 # maximize {{{4
 
-"Mod+M" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Shift+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Z" = { action = "window-toggle-fullscreen", repeat = false }
 
 "Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+Alt+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
@@ -689,26 +685,21 @@ action = "spawn noctalia msg bar-toggle"
 "Mod+Shift+F12" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+F12" = { action = "window-restore-from-scratchpad", repeat = false }
 
-# noctalia {{{2
-
-#"Mod" = "spawn noctalia msg panel-toggle launcher"
-
-"Mod+ugrave" = "spawn noctalia msg panel-toggle control-center"
-"Mod+mu" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Z" = "spawn noctalia msg settings-toggle"
-"Mod+B" = "spawn noctalia msg bar-toggle"
-"Mod+D" = "spawn noctalia msg dock-toggle"
-"Mod+C" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
-"Mod+Shift+D" = "spawn noctalia msg notification-dnd-toggle"
-"Mod+Shift+K" = "spawn noctalia msg session lock"
-"Mod+Q" = "spawn noctalia msg panel-toggle session"
+# overview {{{3
 
 "Mod+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+Shift+O" = { action = "overview-toggle", repeat = false }
 
 "Mod+F10" = { action = "overview-toggle spread", repeat = false }
 "Mod+F11" = { action = "overview-toggle", repeat = false }
+
+# noctalia {{{2
+
+# ---- see also <url:#tn="submap noctalia">
+
+"Mod+B" = "spawn noctalia msg bar-toggle"
+"Mod+D" = "spawn noctalia msg dock-toggle"
+
 "Mod+F12" = "spawn noctalia msg notification-clear-active"
 
 #"Ctrl+F12" = "spawn noctalia msg window-switcher hold"
@@ -724,7 +715,7 @@ action = "spawn noctalia msg bar-toggle"
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
-# clipboard {{{3
+# clipboard {{{2
 
 "Mod+ccedilla" = "spawn rofi-cliphist.sh"
 "Mod+agrave" = "spawn copyq toggle"
@@ -737,7 +728,8 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+Ctrl+F" = "spawn luciole"
 "Mod+Ctrl+section" = "spawn run-vifm.zsh"
-"Mod+Alt+F" = "spawn kitty --single-instance spf ~/racine"
+# -- 6 is above § = section
+"Mod+Shift+6" = "spawn kitty --single-instance spf ~/racine"
 
 "Mod+Ctrl+I" = "spawn gwenview"
 
@@ -778,7 +770,9 @@ action = "spawn noctalia msg bar-toggle"
 "submap[terminals],Escape" = "submap reset"
 "submap[terminals],Return" = "submap reset"
 
-# resize {{{3
+# umbriel {{{3
+
+# resize {{{4
 
 "Mod+Ctrl+R" = { action = "submap resize", repeat = false }
 
@@ -795,7 +789,7 @@ action = "spawn noctalia msg bar-toggle"
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
 
-# tabs groups {{{3
+# tabs groups {{{4
 
 "Mod+G" = { action = "submap tabgroup", repeat = false }
 
@@ -812,6 +806,24 @@ action = "spawn noctalia msg bar-toggle"
 
 "submap[tabgroup],Escape" = "submap reset"
 "submap[tabgroup],Return" = "submap reset"
+
+# noctalia {{{3
+
+"Mod" = { action = "submap noctalia", repeat = false }
+
+"submap[noctalia],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
+"submap[noctalia],colon" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+"submap[noctalia],S" = { action = "spawn noctalia msg settings-toggle", submap = "reset" }
+"submap[noctalia],B" = { action = "spawn noctalia msg bar-toggle", submap = "reset" }
+"submap[noctalia],D" = { action = "spawn noctalia msg dock-toggle", submap = "reset" }
+"submap[noctalia],C" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset" }
+"submap[noctalia],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset" }
+"submap[noctalia],Shift+D" = { action = "spawn noctalia msg notification-dnd-toggle", submap = "reset" }
+"submap[noctalia],L" = { action = "spawn noctalia msg session lock", submap = "reset" }
+"submap[noctalia],Q" = { action = "spawn noctalia msg panel-toggle session", submap = "reset" }
+
+"submap[noctalia],Escape" = "submap reset"
+"submap[noctalia],Return" = "submap reset"
 
 # wallpaper {{{3
 
@@ -867,6 +879,8 @@ action = "spawn noctalia msg bar-toggle"
 "submap[screen],KP_Add" = { action = "dpms-on", submap = "reset" }
 "submap[screen],Minus" = { action = "dpms-off", submap = "reset" }
 "submap[screen],KP_Subtract" = { action = "dpms-off", submap = "reset" }
+"submap[screen],S" = { action = "spawn screenshot.sh", submap = "reset" }
+"submap[screen],C" = { action = "spawn noctalia msg caffeine-toggle", submap = "reset" }
 
 "submap[screen],Escape" = "submap reset"
 "submap[screen],Return" = "submap reset"

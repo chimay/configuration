@@ -539,6 +539,8 @@ alias we=wego
 alias hc=herbstclient
 alias hl=hyprctl
 
+alias no=noctalia
+alias nom='noctalia msg'
 alias u=umbriel
 alias um='umbriel msg'
 

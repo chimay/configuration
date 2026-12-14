@@ -1531,6 +1531,21 @@ elseif hostname == "outerspace" then
 		default = true,
 	})
 	hl.workspace_rule({
+		workspace = "2",
+		monitor = 0,
+		default = true,
+	})
+	hl.workspace_rule({
+		workspace = "3",
+		monitor = 0,
+		default = true,
+	})
+	hl.workspace_rule({
+		workspace = "5",
+		monitor = 0,
+		default = true,
+	})
+	hl.workspace_rule({
 		workspace = "5",
 		monitor = 1,
 		default = true,

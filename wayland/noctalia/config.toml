@@ -144,6 +144,7 @@ key_file = "~/.config/noctalia/storage.key"
 
 [notification]
 history_retention_hours = 8760
+group_by_app = false
 #max_visible = 5
 filter_order = [
 	"reminder",
@@ -306,6 +307,8 @@ center = [
 	"media",
 ]
 end = [
+	"screenshot",
+	"spacer",
 	"notifications",
 	"spacer",
 	"session",
