@@ -685,10 +685,12 @@ action = "spawn noctalia msg bar-toggle"
 
 # noctalia {{{2
 
-# ---- see also <url:#tn="submap center">
+# ---- see also <url:#tn="submap control">
 
 "Mod+B" = "spawn noctalia msg bar-toggle"
 "Mod+D" = "spawn noctalia msg dock-toggle"
+
+"Mod+Q" = "spawn noctalia msg panel-toggle session"
 
 "Mod+F12" = "spawn noctalia msg notification-clear-active"
 

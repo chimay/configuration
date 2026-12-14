@@ -1252,10 +1252,10 @@ end)
 --hl.bind(hyper .. " + colon", hl.dsp.exec_cmd("hyprlauncher"))
 --hl.bind(hyper .. " + colon", hl.dsp.exec_cmd("fuzzel"))
 
-hl.bind(super .. " + colon", hl.dsp.exec_cmd("zshrun.sh"))
-hl.bind(super .. " + semicolon", hl.dsp.exec_cmd("zshrunterm.sh"))
+hl.bind(super .. " + ugrave", hl.dsp.exec_cmd("rofi-run.zsh"))
 
-hl.bind(super .. " + equal", hl.dsp.exec_cmd("rofi-run.zsh"))
+hl.bind(super .. " + colon", hl.dsp.exec_cmd("zshrun.sh"))
+hl.bind(super .. " + equal", hl.dsp.exec_cmd("zshrunterm.sh"))
 
 -- applications {{{2
 
