@@ -26,7 +26,7 @@ display = "full"
 hide_when_single_layout = false
 
 [widget.clock]
-format = "{:%d %b  %H:%M }"
+format = "{:%d %b  %H:%M %P }"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.cpu-temp]

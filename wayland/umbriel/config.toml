@@ -624,17 +624,11 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+Shift+Tab" = { action = "column-toggle-tabbed", repeat = false }
 
-"Mod+Tab" = "column-focus-tab-next"
-"Mod+Backspace"  = "column-focus-tab-previous"
+"Mod+Home"  = "column-focus-tab-previous"
+"Mod+End" = "column-focus-tab-next"
 
-"Mod+Home" = { action = "column-move-tab-previous", submap = "reset" }
-"Mod+End" = { action = "column-move-tab-next", submap = "reset" }
-
-"Mod+Ctrl+Page_Up"  = "column-focus-tab-previous"
-"Mod+Ctrl+Page_Down" = "column-focus-tab-next"
-
-"Mod+Shift+Page_Up" = "column-move-tab-previous"
-"Mod+Shift+Page_Down" = "column-move-tab-next"
+"Mod+Ctrl+Home" = "column-move-tab-previous"
+"Mod+Ctrl+End" = "column-move-tab-next"
 
 # workspaces {{{3
 
@@ -663,8 +657,8 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+minus" = "workspace-focus-last"
 
-"Mod+Ctrl+Home" = "workspace-swap-active-output-previous"
-"Mod+Ctrl+End" = "workspace-swap-active-output-next"
+"Mod+Shift+Home" = "workspace-swap-active-output-previous"
+"Mod+Shift+End" = "workspace-swap-active-output-next"
 
 # scratchpad {{{3
 
@@ -677,8 +671,8 @@ action = "spawn noctalia msg bar-toggle"
 
 # overview {{{3
 
-"Mod+O" = { action = "overview-toggle spread", repeat = false }
-"Mod+Shift+O" = { action = "overview-toggle", repeat = false }
+"Mod+Tab" = { action = "overview-toggle spread", repeat = false }
+"Mod+Backspace" = { action = "overview-toggle", repeat = false }
 
 "Mod+F10" = { action = "overview-toggle spread", repeat = false }
 "Mod+F11" = { action = "overview-toggle", repeat = false }
@@ -804,7 +798,7 @@ action = "spawn noctalia msg bar-toggle"
 
 # control {{{3
 
-"Mod" = { action = "submap control", repeat = false }
+"Mod+c" = { action = "submap control", repeat = false }
 
 "submap[control],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
 "submap[control],M" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
