@@ -687,6 +687,9 @@ action = "spawn noctalia msg bar-toggle"
 
 # ---- see also <url:#tn="submap control">
 
+"Mod+N" = "spawn noctalia msg panel-toggle control-center"
+"Mod+R" = "spawn noctalia msg panel-toggle launcher"
+
 "Mod+B" = "spawn noctalia msg bar-toggle"
 "Mod+D" = "spawn noctalia msg dock-toggle"
 
@@ -805,8 +808,11 @@ action = "spawn noctalia msg bar-toggle"
 
 "submap[control],equal" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
 "submap[control],M" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset" }
+
 "submap[control],colon" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
 "submap[control],R" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+"submap[control],Mod" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset" }
+
 "submap[control],S" = { action = "spawn noctalia msg settings-toggle", submap = "reset" }
 "submap[control],B" = { action = "spawn noctalia msg bar-toggle", submap = "reset" }
 "submap[control],D" = { action = "spawn noctalia msg dock-toggle", submap = "reset" }

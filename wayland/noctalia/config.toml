@@ -39,11 +39,11 @@ stat = "cpu_temp"
 
 [widget.media]
 min_length = 50
-max_length = 700
+max_length = 250
 
 [widget.screenshot.actions]
 left = "screenshot-region"
-#left = "screenshot-fullscreen"
+right = "screenshot-fullscreen"
 
 # [widget.gap]
 # type   = "spacer"
