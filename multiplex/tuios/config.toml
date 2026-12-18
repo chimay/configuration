@@ -17,8 +17,8 @@ login = true
 
 # -- hierarchy :
 # -- - sessions
-# -- - workspaces = tabs in zellij
-# -- - windows = panes in zellij
+# -- - workspaces = tabs in zellij = windows in tmux
+# -- - windows = panes in zellij = panes in tmux
 
 [keybindings]
 leader_key = "F1"
@@ -75,7 +75,7 @@ prev_workspace = ["ctrl+pgup", "alt+left"]
 # -- move workspaces
 move_workspace_left = ["shift+pgup"]
 move_workspace_right = ["shift+pgdown"]
-# -- move window to workspace
+# -- switch to workspace or create it
 switch_workspace_1 = ["alt+1"]
 switch_workspace_2 = ["alt+2"]
 switch_workspace_3 = ["alt+3"]
@@ -279,13 +279,11 @@ match_bg = "#000000"
 search_fg = "#7b3c11"
 search_bg = "#000000"
 
-[dock]
-left   = ["mode", "workspaces", "trail", "tape"]
-center = ["windows"]
-right  = ["notifications", "copy-help", "cpu", "ram", "clock", "session-controls"]
-
-[spotlight]
-enabled = false
+[appearance.chrome]
+accent = "#9b6b2f"
+accent_bright = "#d6c5a5"
+success = "#8b7b45"
+warning = "#b07a32"
 
 [appearance.sidebar]
 # -- also for scrollback editor
@@ -293,3 +291,22 @@ editor="neovim-lite.sh"
 enabled = false
 position = "left"
 files_style = "tree"
+
+[spotlight]
+enabled = false
+
+[dock]
+left   = ["mode", "workspaces", "trail", "tape"]
+center = ["windows"]
+right  = ["notifications", "copy-help", "cpu", "ram", "clock", "session-controls"]
+
+[dock.tabs]
+style = "flat"
+active_fg = "#7b3c11"
+active_bg = "#000000"
+active_bold = true
+inactive_fg = "#5b3c11"
+inactive_bg = "#000000"
+inactive_bold = false
+separator = " • "
+separator_fg = "#5b3c11"

@@ -493,7 +493,7 @@ workspace_wallpaper = true
 shortcuts = true
 titles = true
 close_buttons = true
-shortcut_keys = "1234567890"
+shortcut_keys = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 # hot corners {{{1
 
@@ -622,13 +622,13 @@ action = "spawn noctalia msg bar-toggle"
 
 # tabs groups {{{3
 
-"Mod+Shift+Tab" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Ctrl+Tab" = { action = "column-toggle-tabbed", repeat = false }
 
-"Mod+Home"  = "column-focus-tab-previous"
-"Mod+End" = "column-focus-tab-next"
+"Mod+Tab"  = "column-focus-tab-next"
+"Mod+Backspace" = "column-focus-tab-previous"
 
-"Mod+Ctrl+Home" = "column-move-tab-previous"
-"Mod+Ctrl+End" = "column-move-tab-next"
+"Mod+Shift+Tab" = "column-move-tab-next"
+"Mod+Shift+Backspace" = "column-move-tab-previous"
 
 # workspaces {{{3
 
@@ -657,8 +657,8 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+minus" = "workspace-focus-last"
 
-"Mod+Shift+Home" = "workspace-swap-active-output-previous"
-"Mod+Shift+End" = "workspace-swap-active-output-next"
+"Mod+Ctrl+Home" = "workspace-swap-active-output-previous"
+"Mod+Ctrl+End" = "workspace-swap-active-output-next"
 
 # scratchpad {{{3
 
@@ -671,8 +671,8 @@ action = "spawn noctalia msg bar-toggle"
 
 # overview {{{3
 
-"Mod+Tab" = { action = "overview-toggle spread", repeat = false }
-"Mod+Backspace" = { action = "overview-toggle", repeat = false }
+"Mod+Home" = { action = "overview-toggle spread", repeat = false }
+"Mod+End" = { action = "overview-toggle", repeat = false }
 
 "Mod+F10" = { action = "overview-toggle spread", repeat = false }
 "Mod+F11" = { action = "overview-toggle", repeat = false }
@@ -879,12 +879,16 @@ action = "spawn noctalia msg bar-toggle"
 "submap[screen],Down" = "spawn brightnessctl set 5%-"
 "submap[screen],Right" = "spawn brightnessctl set +10%"
 "submap[screen],Left" = "spawn brightnessctl set 10%-"
+
 "submap[screen],N" = { action = "spawn noctalia msg nightlight-toggle", submap = "reset" }
+
 "submap[screen],Equal" = { action = "dpms-on", submap = "reset" }
 "submap[screen],KP_Add" = { action = "dpms-on", submap = "reset" }
 "submap[screen],Minus" = { action = "dpms-off", submap = "reset" }
 "submap[screen],KP_Subtract" = { action = "dpms-off", submap = "reset" }
+
 "submap[screen],S" = { action = "spawn screenshot.sh", submap = "reset" }
+"submap[screen],P" = { action = "spawn hyprpicker -a -f hex", submap = "reset" }
 
 "submap[screen],Escape" = "submap reset"
 "submap[screen],Return" = "submap reset"
@@ -929,6 +933,9 @@ curve = "easeinoutcubic"
 
 [animation.windows_in]
 #effect = "reveal"
+
+[animation.dim_unfocused]
+dim = 0.0
 
 # effects {{{2
 

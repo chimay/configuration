@@ -26,7 +26,7 @@ display = "full"
 hide_when_single_layout = false
 
 [widget.clock]
-format = "{:%d %b  %H:%M %P }"
+format = "{:%d %b  %H:%M }"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.cpu-temp]
@@ -39,7 +39,7 @@ stat = "cpu_temp"
 
 [widget.media]
 min_length = 50
-max_length = 250
+max_length = 700
 
 [widget.screenshot.actions]
 left = "screenshot-region"
@@ -316,8 +316,6 @@ end = [
 	"brightness",
 	"spacer",
 	"bluetooth",
-	"spacer",
-	"network",
 ]
 
 # other available widgets {{{2
@@ -330,6 +328,8 @@ end = [
 # 	"wallpaper",
 # 	"spacer",
 # 	"screenshot",
+# 	"spacer",
+# 	"network",
 
 # 	"gpu-temp",
 
