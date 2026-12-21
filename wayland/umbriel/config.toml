@@ -494,6 +494,12 @@ shortcuts = true
 titles = true
 close_buttons = true
 shortcut_keys = "0123456789abcdefghijklmnopqrstuvwxyz"
+right_button_pan = true
+
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+workspace_strip = true
 
 # hot corners {{{1
 
@@ -935,7 +941,7 @@ curve = "easeinoutcubic"
 #effect = "reveal"
 
 [animation.dim_unfocused]
-dim = 0.0
+dim = 0.1
 
 # effects {{{2
 

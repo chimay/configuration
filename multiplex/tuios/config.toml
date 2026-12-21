@@ -302,7 +302,7 @@ right  = ["notifications", "copy-help", "cpu", "ram", "clock", "session-controls
 
 [dock.tabs]
 style = "flat"
-active_fg = "#7b3c11"
+active_fg = "#8b3c11"
 active_bg = "#000000"
 active_bold = true
 inactive_fg = "#5b3c11"
