@@ -1269,7 +1269,7 @@ set linespace=0
 " - plusieurs lignes (wrap) écran ou
 " - une seule (nowrap)
 
-set nowrap
+set wrap
 
 " Coupe aux caractères donnés par breakat
 

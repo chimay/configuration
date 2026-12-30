@@ -835,12 +835,12 @@ nnoremap <leader>bd <cmd>bdelete<cr>
 nnoremap <leader>bD <cmd>bwipe!<cr>
 nnoremap <leader>bw <cmd>call library#write_all()<cr>
 
-" wipe buffer
-nnoremap <m-w> <cmd>bwipe!<cr>
-" wipe alternate buffer
+" -- wipe buffer
+nnoremap <s-m-w> <cmd>bwipe!<cr>
+" -- wipe alternate buffer
 nnoremap <c-m-w> <cmd>bwipe! #<cr>
-" wipe all buffers
-nnoremap <m-s-w> <cmd>%bwipe<cr>
+" -- wipe all buffers
+"nnoremap <m-s-w> <cmd>%bwipe<cr>
 
 " file arguments {{{2
 
@@ -1311,7 +1311,7 @@ set linespace=0
 " - plusieurs lignes (wrap) écran ou
 " - une seule (nowrap)
 
-set nowrap
+set wrap
 
 " Coupe aux caractères donnés par breakat
 

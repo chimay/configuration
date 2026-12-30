@@ -817,6 +817,7 @@ nnoremap <m-y> :sync %c<cr>
 " Navigation synchronisée relative
 
 nnoremap & :cd %c<cr><tab>:cd %D:t<cr><tab>
+
 nnoremap <m-c> :windo cd<space>
 nnoremap <m-u> :windo cd ..<cr>
 

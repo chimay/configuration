@@ -197,9 +197,11 @@ layout.mode = "master"
 
 [[workspace]]
 name = "edit"
-layout.mode = "master"
+#layout.mode = "master"
 #layout.master.new_becomes_master = true
-layout.tabs.default_display = "tabbed"
+#layout.tabs.default_display = "tabbed"
+layout.mode = "scrolling"
+layout.tabs.default_display = "normal"
 
 [[workspace]]
 name = "system"
@@ -630,11 +632,11 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+Ctrl+Tab" = { action = "column-toggle-tabbed", repeat = false }
 
-"Mod+Tab"  = "column-focus-tab-next"
-"Mod+Backspace" = "column-focus-tab-previous"
+# "Mod+Tab"  = "column-focus-tab-next"
+# "Mod+Backspace" = "column-focus-tab-previous"
 
-"Mod+Shift+Tab" = "column-move-tab-next"
-"Mod+Shift+Backspace" = "column-move-tab-previous"
+# "Mod+Shift+Tab" = "column-move-tab-next"
+# "Mod+Shift+Backspace" = "column-move-tab-previous"
 
 # workspaces {{{3
 
@@ -662,6 +664,7 @@ action = "spawn noctalia msg bar-toggle"
 "Mod+Page_Down" = "workspace-next"
 
 "Mod+minus" = "workspace-focus-last"
+"Mod+Tab" = "workspace-focus-last"
 
 "Mod+Ctrl+Home" = "workspace-swap-active-output-previous"
 "Mod+Ctrl+End" = "workspace-swap-active-output-next"
@@ -680,15 +683,15 @@ action = "spawn noctalia msg bar-toggle"
 "Mod+Home" = { action = "overview-toggle spread", repeat = false }
 "Mod+End" = { action = "overview-toggle", repeat = false }
 
-"Mod+F10" = { action = "overview-toggle spread", repeat = false }
-"Mod+F11" = { action = "overview-toggle", repeat = false }
-
 # noctalia {{{2
 
 # ---- see also <url:#tn="submap control">
 
 "Mod+N" = "spawn noctalia msg panel-toggle control-center"
 "Mod+R" = "spawn noctalia msg panel-toggle launcher"
+
+"Mod+F10" = "spawn noctalia msg panel-toggle control-center"
+"Mod+F11" = "spawn noctalia msg panel-toggle launcher"
 
 "Mod+B" = "spawn noctalia msg bar-toggle"
 "Mod+D" = "spawn noctalia msg dock-toggle"
@@ -790,7 +793,7 @@ action = "spawn noctalia msg bar-toggle"
 
 "submap[tabgroup],Tab" = { action = "column-focus-tab-next", submap = "reset" }
 "submap[tabgroup],Backspace" = { action = "column-focus-tab-previous", submap = "reset" }
-"submap[tabgroup],Shift+Tab" = { action = "column-toggle-tabbed", submap = "reset" }
+"submap[tabgroup],Ctrl+Tab" = { action = "column-toggle-tabbed", submap = "reset" }
 "submap[tabgroup],Left" = { action = "column-focus-tab-previous", submap = "reset" }
 "submap[tabgroup],Right" = { action = "column-focus-tab-next", submap = "reset" }
 "submap[tabgroup],Page_Up" = { action = "column-focus-tab-previous", submap = "reset" }
