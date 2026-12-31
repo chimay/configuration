@@ -630,6 +630,11 @@ action = "spawn noctalia msg bar-toggle"
 
 # tabs groups {{{3
 
+"Mod+Home" = { action = "column-focus-tab-previous", submap = "reset" }
+"Mod+End" = { action = "column-focus-tab-next", submap = "reset" }
+"Mod+Shift+Home" = { action = "column-move-tab-previous", submap = "reset" }
+"Mod+Shift+End" = { action = "column-move-tab-next", submap = "reset" }
+
 "Mod+Ctrl+Tab" = { action = "column-toggle-tabbed", repeat = false }
 
 # "Mod+Tab"  = "column-focus-tab-next"
@@ -663,7 +668,6 @@ action = "spawn noctalia msg bar-toggle"
 "Mod+Page_Up" = "workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 
-"Mod+minus" = "workspace-focus-last"
 "Mod+Tab" = "workspace-focus-last"
 
 "Mod+Ctrl+Home" = "workspace-swap-active-output-previous"
@@ -680,8 +684,8 @@ action = "spawn noctalia msg bar-toggle"
 
 # overview {{{3
 
-"Mod+Home" = { action = "overview-toggle spread", repeat = false }
-"Mod+End" = { action = "overview-toggle", repeat = false }
+"Mod+Backspace" = { action = "overview-toggle spread", repeat = false }
+"Mod+Minus" = { action = "overview-toggle", repeat = false }
 
 # noctalia {{{2
 
@@ -793,13 +797,13 @@ action = "spawn noctalia msg bar-toggle"
 
 "submap[tabgroup],Tab" = { action = "column-focus-tab-next", submap = "reset" }
 "submap[tabgroup],Backspace" = { action = "column-focus-tab-previous", submap = "reset" }
-"submap[tabgroup],Ctrl+Tab" = { action = "column-toggle-tabbed", submap = "reset" }
 "submap[tabgroup],Left" = { action = "column-focus-tab-previous", submap = "reset" }
 "submap[tabgroup],Right" = { action = "column-focus-tab-next", submap = "reset" }
 "submap[tabgroup],Page_Up" = { action = "column-focus-tab-previous", submap = "reset" }
 "submap[tabgroup],Page_Down" = { action = "column-focus-tab-next", submap = "reset" }
 "submap[tabgroup],Home" = { action = "column-move-tab-previous", submap = "reset" }
 "submap[tabgroup],End" = { action = "column-move-tab-next", submap = "reset" }
+"submap[tabgroup],Ctrl+Tab" = { action = "column-toggle-tabbed", submap = "reset" }
 "submap[tabgroup],T" = { action = "column-toggle-tab-bar", submap = "reset" }
 
 "submap[tabgroup],Escape" = "submap reset"
@@ -944,7 +948,7 @@ curve = "easeinoutcubic"
 #effect = "reveal"
 
 [animation.dim_unfocused]
-dim = 0.1
+dim = 0.3
 
 # effects {{{2
 
