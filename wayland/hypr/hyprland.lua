@@ -1160,7 +1160,6 @@ hl.bind(super .. " + prior",   hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind(super  .. " + asciicircum", hl.dsp.focus({ last = true }))
 
-hl.bind(super .. " + minus", hl.dsp.focus({ workspace = "previous" }))
 hl.bind(super .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
 
 -- scratchpad {{{3
@@ -1597,7 +1596,7 @@ if hl.dsp.exec_cmd("pgrep -af noctalia >/dev/null") then
 	hl.bind(hyper .. " + Z", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 	hl.bind(hyper .. " + B", hl.dsp.exec_cmd("noctalia msg bar-toggle"))
 	hl.bind(hyper .. " + D", hl.dsp.exec_cmd("noctalia msg dock-toggle"))
-	hl.bind("CONTROL + F12", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
+	hl.bind(super .. " + Backspace", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 	hl.bind(hyper .. " + C", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 	hl.bind(hyper .. " + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
 	hl.bind(hyper .. " + L", hl.dsp.exec_cmd("noctalia msg nightlight-toggle"))
