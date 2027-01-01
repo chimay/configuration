@@ -2,13 +2,17 @@
 
 " Neovide {{{1
 
+" ---- see also <url:~/racine/config/edit/neovide/config.toml>
+
 if exists("g:neovide")
+	" ---- works but not when neovide tries to connect
+	" ---- to an existing neovim server socket
 	"set guifont=DejaVu\ Sans\ Mono:h12
-	set guifont=JetBrains\ Mono:h12
-	let g:neovide_scale_factor = 1.08
-	let g:neovide_opacity = 1.0
-	let g:neovide_normal_opacity = 1.0
-	let g:neovide_cursor_animation_length = 0.0
+	"set guifont=JetBrains\ Mono:h12
+	"let g:neovide_scale_factor = 1.0
+	"let g:neovide_opacity = 1.0
+	"let g:neovide_normal_opacity = 1.0
+	"let g:neovide_cursor_animation_length = 0.0
 endif
 
 " Generic {{{1

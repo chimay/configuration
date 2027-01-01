@@ -649,6 +649,13 @@ hl.window_rule({
     workspace = "3",
 })
 
+hl.window_rule({
+    match = {
+        class = "neovide",
+    },
+    workspace = "3",
+})
+
 -- system {{{4
 
 -- browser {{{4
@@ -1267,7 +1274,8 @@ kitty --single-instance --title calc calc
 hl.bind(super .. " + SHIFT + T", hl.dsp.exec_cmd("kitty --single-instance btop"))
 hl.bind(super .. " + CONTROL + M", hl.dsp.exec_cmd("zen-minuter.zsh"))
 
-hl.bind(super .. " + CONTROL + N", hl.dsp.exec_cmd("run-neovim-server.sh & sleep 2 ; run-neovim-qt-client.sh"))
+--hl.bind(super .. " + CONTROL + N", hl.dsp.exec_cmd("run-neovim-server.sh & sleep 2 ; run-neovim-qt-client.sh"))
+hl.bind(super .. " + CONTROL + N", hl.dsp.exec_cmd("run-neovide.zsh"))
 
 hl.bind(super .. " + CONTROL + section", hl.dsp.exec_cmd("run-vifm.zsh"))
 hl.bind(super .. " + CONTROL + F", hl.dsp.exec_cmd("luciole || dolphin || thunar || caja || pcmanfm"))

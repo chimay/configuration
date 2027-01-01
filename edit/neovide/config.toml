@@ -1,0 +1,58 @@
+
+# generic {{{1
+
+#chdir = "/path/to/dir"
+#frame = "none"
+#maximized = false
+#grid = "420x240" # mutually exclusive with `size` and `maximized`
+#size = "1200x800" # mutually exclusive with `grid` and `maximized`
+
+vsync = true
+idle = true
+tabs = true
+title-hidden = false
+
+# neovim {{{1
+
+#neovim-bin = "/usr/bin/nvim"
+#server = "/tmp/nvim.sock" # or "127.0.0.1:7777"
+#startup-message-capture = false
+
+#wayland-app-id = "neovide"
+#x11-wm-class = "neovide"
+#x11-wm-class-instance = "neovide"
+
+fork = false
+no-multigrid = false
+
+# rendering {{{1
+
+srgb = false
+
+# mouse {{{1
+
+mouse-cursor-icon = "arrow"
+
+# debug {{{1
+
+#backtraces-path = "/path/to/neovide_backtraces.log"
+
+# font {{{1
+
+[font]
+normal = [
+    { family = "JetBrainsMono Nerd Font" }
+]
+size = 13.5
+hinting = "full"
+edging = "subpixel"
+
+# box drawing {{{1
+
+[box-drawing]
+mode = "font-glyph"
+
+# sizes {{{2
+
+[box-drawing.sizes]
+default = [2, 4]

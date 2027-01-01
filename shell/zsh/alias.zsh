@@ -113,9 +113,7 @@ alias se=sudoedit
 #  Neovim {{{2
 
 alias v=neovim-lite.sh
-alias n=nvim
-
-alias nc=run-neovim-client.zsh
+alias n=run-neovim.zsh
 
 alias vq=neovim-quickfix
 

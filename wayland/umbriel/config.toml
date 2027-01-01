@@ -288,6 +288,10 @@ match.app_id = "^nvim-qt$"
 default_workspace = "edit"
 
 [[window_rule]]
+match.app_id = "^neovide$"
+default_workspace = "edit"
+
+[[window_rule]]
 match.app_id = "^org.qutebrowser.qutebrowser$"
 default_workspace = "browser"
 
