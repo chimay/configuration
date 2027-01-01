@@ -735,7 +735,8 @@ action = "spawn noctalia msg bar-toggle"
 
 "Mod+Ctrl+I" = "spawn gwenview"
 
-"Mod+Ctrl+N" = "spawn run-neovim.sh"
+#"Mod+Ctrl+N" = "spawn run-neovim.sh"
+"Mod+Ctrl+N" = "spawn run-neovide.zsh"
 
 "Mod+Ctrl+Q" = "spawn ram-cache.sh qutebrowser"
 "Mod+Ctrl+L" = "spawn ram-cache.sh ladybird"
